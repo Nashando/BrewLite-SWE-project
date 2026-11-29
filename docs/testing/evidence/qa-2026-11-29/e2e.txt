@@ -1,0 +1,25 @@
+
+Running 20 tests using 1 worker
+
+  ok  1 [mobile-chromium] › e2e\admin.spec.mjs:5:1 › E2E-T05: quản lý thêm món, món lên menu, chỉnh kho, ẩn món và xem doanh thu (4.8s)
+  ok  2 [mobile-chromium] › e2e\admin.spec.mjs:64:1 › E2E-T05: nhân viên không vào được trang quản lý (1.7s)
+  ok  3 [mobile-chromium] › e2e\admin.spec.mjs:70:1 › E2E-T05: nhân viên chỉ xem món, không có giỏ hàng và không đặt đơn được (2.3s)
+  ok  4 [mobile-chromium] › e2e\checkout.spec.mjs:25:1 › E2E-T01: từ menu đến xác nhận đơn bằng ví, gồm bước chưa đăng nhập (3.6s)
+  ok  5 [mobile-chromium] › e2e\checkout.spec.mjs:77:1 › E2E-T02: thẻ bị từ chối báo lỗi, giữ giỏ, thử lại bằng thẻ khác thành công (3.7s)
+  ok  6 [mobile-chromium] › e2e\checkout.spec.mjs:107:1 › E2E-T06: giỏ còn món cũ không có trên hệ thống: tự bỏ, báo khách, đặt được món còn lại (2.8s)
+  ok  7 [mobile-chromium] › e2e\checkout.spec.mjs:142:1 › E2E-T06: quản lý đổi giá sau khi khách thêm vào giỏ: giỏ hiện giá mới, đúng số tiền bị trừ (2.7s)
+  ok  8 [mobile-chromium] › e2e\checkout.spec.mjs:159:1 › E2E-T03: món vừa hết hàng khi đặt đơn thì báo lỗi và dẫn về giỏ (2.6s)
+  ok  9 [mobile-chromium] › e2e\staff.spec.mjs:5:1 › E2E-T04: trả tiền mặt, quầy xác nhận và xử lý đơn, khách thấy trạng thái mới (6.2s)
+  ok 10 [mobile-chromium] › e2e\staff.spec.mjs:51:1 › E2E-T04: khách hủy đơn đã trả, không vào được màn hình quầy (4.3s)
+  ok 11 [desktop-chromium] › e2e\admin.spec.mjs:5:1 › E2E-T05: quản lý thêm món, món lên menu, chỉnh kho, ẩn món và xem doanh thu (4.5s)
+  ok 12 [desktop-chromium] › e2e\admin.spec.mjs:64:1 › E2E-T05: nhân viên không vào được trang quản lý (1.4s)
+  ok 13 [desktop-chromium] › e2e\admin.spec.mjs:70:1 › E2E-T05: nhân viên chỉ xem món, không có giỏ hàng và không đặt đơn được (2.3s)
+  ok 14 [desktop-chromium] › e2e\checkout.spec.mjs:25:1 › E2E-T01: từ menu đến xác nhận đơn bằng ví, gồm bước chưa đăng nhập (3.4s)
+  ok 15 [desktop-chromium] › e2e\checkout.spec.mjs:77:1 › E2E-T02: thẻ bị từ chối báo lỗi, giữ giỏ, thử lại bằng thẻ khác thành công (3.5s)
+  ok 16 [desktop-chromium] › e2e\checkout.spec.mjs:107:1 › E2E-T06: giỏ còn món cũ không có trên hệ thống: tự bỏ, báo khách, đặt được món còn lại (2.9s)
+  ok 17 [desktop-chromium] › e2e\checkout.spec.mjs:142:1 › E2E-T06: quản lý đổi giá sau khi khách thêm vào giỏ: giỏ hiện giá mới, đúng số tiền bị trừ (2.8s)
+  ok 18 [desktop-chromium] › e2e\checkout.spec.mjs:159:1 › E2E-T03: món vừa hết hàng khi đặt đơn thì báo lỗi và dẫn về giỏ (2.6s)
+  ok 19 [desktop-chromium] › e2e\staff.spec.mjs:5:1 › E2E-T04: trả tiền mặt, quầy xác nhận và xử lý đơn, khách thấy trạng thái mới (5.7s)
+  ok 20 [desktop-chromium] › e2e\staff.spec.mjs:51:1 › E2E-T04: khách hủy đơn đã trả, không vào được màn hình quầy (4.4s)
+
+  20 passed (1.4m)

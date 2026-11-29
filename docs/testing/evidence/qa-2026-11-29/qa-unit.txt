@@ -1,0 +1,20 @@
+
+> brewlite-tests@0.1.0 test:unit
+> node --test unit/*.test.mjs
+
+✔ Healthy old API must fail when an expected SHA is requested (120.0612ms)
+✔ Matching API with stale web must fail SHA verification (6.1662ms)
+✔ Matching SHA cannot hide a database outage (1.0726ms)
+✔ Matching API, web, database and menu succeed (4.9837ms)
+✔ A successful products HTTP response with an empty catalogue is not ready (2.1912ms)
+✔ HTTP 503 is not accepted as successful health (1.1254ms)
+✔ Legacy application can smoke without version endpoints and never claims a verified SHA (3.9272ms)
+✔ Polling stale SHA is bounded and fails instead of reporting deployment success (2.9603ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 378.0387

@@ -1,0 +1,63 @@
+The CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.
+
+ RUN  v2.1.9 D:/SWE/BrewLite-ban-sua-v2/apps/web
+
+ ✓ src/features/cart/__tests__/cartStore.test.ts (7 tests) 46ms
+ ✓ src/lib/__tests__/apiClient.test.ts (8 tests) 160ms
+ ✓ src/features/cart/__tests__/cartSync.test.tsx (10 tests) 917ms
+   ✓ Giỏ hàng tự đối chiếu với API > món không còn (404) bị bỏ khỏi giỏ kèm thông báo 345ms
+ ✓ src/features/cart/__tests__/CartScreen.test.tsx (7 tests) 1584ms
+   ✓ CartScreen > cập nhật tổng tiền khi tăng giảm số lượng 452ms
+ ✓ src/features/staff/__tests__/StaffOrdersScreen.test.tsx (6 tests) 1976ms
+   ✓ StaffOrdersScreen > bộ lọc Tất cả hiện mọi đơn 596ms
+   ✓ StaffOrdersScreen > chuyển trạng thái đơn theo đúng bước tiếp theo 308ms
+ ✓ src/features/orders/__tests__/orders.test.tsx (12 tests) 2376ms
+   ✓ OrdersScreen (lịch sử đơn) > hiển thị trạng thái loading rồi danh sách đơn 692ms
+   ✓ OrderDetailScreen (xác nhận và trạng thái đơn) > hủy đơn: hỏi lại trước khi gửi, hủy xong cập nhật trạng thái 454ms
+ ✓ src/features/product/__tests__/ProductDetailScreen.test.tsx (11 tests) 3314ms
+   ✓ ProductDetailScreen > hiển thị trạng thái loading khi đang tải 773ms
+   ✓ ProductDetailScreen > hiển thị size, topping và chọn sẵn size đầu tiên 426ms
+   ✓ ProductDetailScreen > cập nhật giá khi đổi size, thêm topping và đổi số lượng 864ms
+   ✓ ProductDetailScreen > thêm vào giỏ với đúng lựa chọn và hiện thông báo 508ms
+ ✓ src/features/menu/__tests__/MenuScreen.test.tsx (10 tests) 3310ms
+   ✓ MenuScreen > tìm món không cần gõ dấu, không thấy thì báo rõ 1698ms
+   ✓ MenuScreen > lọc sản phẩm theo danh mục 325ms
+ ✓ src/features/admin/__tests__/admin.test.tsx (18 tests) 4477ms
+   ✓ Quản lý món > liệt kê cả món ẩn, tồn kho và món hết hàng 311ms
+   ✓ Quản lý món > thêm món có size: gửi đúng dữ liệu và tồn kho ban đầu 1630ms
+   ✓ Quản lý món > sửa món: giữ id size để API biết là sửa, không gửi stock 488ms
+   ✓ Quản lý món > chỉnh kho bằng số thay đổi và hiện lỗi từ API 580ms
+   ✓ Quản lý topping > thêm và ẩn topping 575ms
+ ✓ src/features/menu/__tests__/matchesSearch.test.ts (12 tests) 38ms
+ ✓ src/features/checkout/__tests__/schemas.test.ts (10 tests) 55ms
+ ✓ src/features/auth/__tests__/auth.test.tsx (20 tests) 7193ms
+   ✓ LoginForm > báo lỗi khi bỏ trống các ô 588ms
+   ✓ LoginForm > báo lỗi khi email không hợp lệ 494ms
+   ✓ LoginForm > hiển thị lỗi từ server khi sai mật khẩu 892ms
+   ✓ LoginForm > lưu phiên và chuyển về menu khi đăng nhập đúng 564ms
+   ✓ LoginForm > chuyển hướng sau đăng nhập: next=/checkout -> /checkout 600ms
+   ✓ LoginForm > chuyển hướng sau đăng nhập: next=//evil.com -> /menu 515ms
+   ✓ LoginForm > chuyển hướng sau đăng nhập: next=https://evil.com -> /menu 557ms
+   ✓ RegisterForm > báo lỗi khi mật khẩu nhập lại không khớp 696ms
+   ✓ RegisterForm > báo lỗi khi mật khẩu quá ngắn 600ms
+   ✓ RegisterForm > hiển thị lỗi từ server khi email đã tồn tại 650ms
+   ✓ RegisterForm > tạo tài khoản, lưu phiên và chuyển trang 783ms
+ ✓ src/features/checkout/__tests__/CheckoutScreen.test.tsx (18 tests) 6989ms
+   ✓ CheckoutScreen > hiển thị tóm tắt đơn hàng, tổng tiền và 3 phương thức thanh toán 844ms
+   ✓ CheckoutScreen > ví: tạo đơn, hiện số dư ở cổng mô phỏng, xác nhận rồi mới thanh toán 645ms
+   ✓ CheckoutScreen > món trong giỏ không còn bán: bỏ khỏi giỏ, báo khách, không gửi đơn có món đó 318ms
+   ✓ CheckoutScreen > thẻ: không gửi request khi thông tin thẻ không hợp lệ 640ms
+   ✓ CheckoutScreen > tiền mặt: không qua cổng mô phỏng, đơn chờ thu tại quầy 341ms
+   ✓ CheckoutScreen > thẻ bị từ chối: báo lỗi, giữ giỏ, thử lại tạo đơn mới với khóa mới 1833ms
+   ✓ CheckoutScreen > chọn phương thức khác từ cổng mô phỏng: dùng lại đơn đang giữ 332ms
+   ✓ CheckoutScreen > thanh toán bị 409 > đơn đã hết hạn: báo lỗi, chưa tự tạo đơn, lần thử sau mới tạo đơn mới 418ms
+ ✓ src/features/cart/__tests__/calculateTotal.test.ts (7 tests) 31ms
+ ✓ src/features/product/__tests__/calculatePrice.test.ts (3 tests) 25ms
+ ✓ src/lib/__tests__/queryRetry.test.ts (2 tests) 18ms
+ ✓ src/lib/__tests__/format.test.ts (2 tests) 17ms
+
+ Test Files  17 passed (17)
+      Tests  163 passed (163)
+   Start at  23:00:46
+   Duration  20.07s (transform 6.07s, setup 39.76s, collect 19.26s, tests 32.53s, environment 65.02s, prepare 7.79s)
+
