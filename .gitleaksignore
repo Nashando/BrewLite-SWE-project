@@ -1,0 +1,2 @@
+# Báo nhầm: Docker image ID (sha256) trong log "docker compose ps", không phải secret
+1ac32b253f86d00ae0b1a22965387d5c3256bc8c:docs/testing/evidence/compose-codespaces-2026-11-29/compose-ps.txt:generic-api-key:2
