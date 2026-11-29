@@ -1,0 +1,883 @@
+db-1  | The files belonging to this database system will be owned by user "postgres".
+db-1  | This user must also own the server process.
+db-1  | 
+db-1  | The database cluster will be initialized with locale "en_US.utf8".
+db-1  | The default database encoding has accordingly been set to "UTF8".
+db-1  | The default text search configuration will be set to "english".
+db-1  | 
+db-1  | Data page checksums are disabled.
+db-1  | 
+db-1  | fixing permissions on existing directory /var/lib/postgresql/data ... ok
+db-1  | creating subdirectories ... ok
+db-1  | selecting dynamic shared memory implementation ... posix
+db-1  | selecting default max_connections ... 100
+db-1  | selecting default shared_buffers ... 128MB
+db-1  | selecting default time zone ... UTC
+db-1  | creating configuration files ... ok
+db-1  | running bootstrap script ... ok
+db-1  | sh: locale: not found
+db-1  | 2026-11-29 17:13:02.309 UTC [34] WARNING:  no usable system locales were found
+db-1  | performing post-bootstrap initialization ... ok
+db-1  | syncing data to disk ... ok
+db-1  | 
+db-1  | 
+db-1  | Success. You can now start the database server using:
+db-1  | 
+db-1  |     pg_ctl -D /var/lib/postgresql/data -l logfile start
+db-1  | 
+db-1  | initdb: warning: enabling "trust" authentication for local connections
+db-1  | initdb: hint: You can change this by editing pg_hba.conf or using the option -A, or --auth-local and --auth-host, the next time you run initdb.
+db-1  | waiting for server to start....2026-11-29 17:13:04.599 UTC [46] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+db-1  | 2026-11-29 17:13:04.602 UTC [46] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+db-1  | 2026-11-29 17:13:04.616 UTC [49] LOG:  database system was shut down at 2026-11-29 17:13:03 UTC
+db-1  | 2026-11-29 17:13:04.624 UTC [46] LOG:  database system is ready to accept connections
+db-1  |  done
+db-1  | server started
+db-1  | CREATE DATABASE
+db-1  | 
+db-1  | 
+db-1  | /usr/local/bin/docker-entrypoint.sh: ignoring /docker-entrypoint-initdb.d/*
+db-1  | 
+db-1  | waiting for server to shut down...2026-11-29 17:13:05.018 UTC [46] LOG:  received fast shutdown request
+db-1  | .2026-11-29 17:13:05.022 UTC [46] LOG:  aborting any active transactions
+db-1  | 2026-11-29 17:13:05.027 UTC [46] LOG:  background worker "logical replication launcher" (PID 52) exited with exit code 1
+db-1  | 2026-11-29 17:13:05.028 UTC [47] LOG:  shutting down
+db-1  | 2026-11-29 17:13:05.029 UTC [47] LOG:  checkpoint starting: shutdown immediate
+db-1  | 2026-11-29 17:13:05.215 UTC [47] LOG:  checkpoint complete: wrote 935 buffers (5.7%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.021 s, sync=0.159 s, total=0.188 s; sync files=301, longest=0.140 s, average=0.001 s; distance=4355 kB, estimate=4355 kB; lsn=0/1949CE0, redo lsn=0/1949CE0
+db-1  | 2026-11-29 17:13:05.223 UTC [46] LOG:  database system is shut down
+db-1  |  done
+db-1  | server stopped
+db-1  | 
+db-1  | PostgreSQL init process complete; ready for start up.
+db-1  | 
+db-1  | 2026-11-29 17:13:05.347 UTC [1] LOG:  starting PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+db-1  | 2026-11-29 17:13:05.347 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+db-1  | 2026-11-29 17:13:05.347 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+db-1  | 2026-11-29 17:13:05.350 UTC [1] LOG:  listening on Unix socket "/var/run/postgresql/.s.PGSQL.5432"
+db-1  | 2026-11-29 17:13:05.356 UTC [62] LOG:  database system was shut down at 2026-11-29 17:13:05 UTC
+db-1  | 2026-11-29 17:13:05.363 UTC [1] LOG:  database system is ready to accept connections
+db-1  | 2026-11-29 17:18:05.444 UTC [60] LOG:  checkpoint starting: time
+api-1  | 
+api-1  | > brewlite-api@0.1.0 start:migrate
+api-1  | > prisma migrate deploy && node dist/main
+api-1  | 
+api-1  | Prisma schema loaded from prisma/schema.prisma
+api-1  | Datasource "db": PostgreSQL database "brewlite", schema "public" at "db:5432"
+api-1  | 
+api-1  | 4 migrations found in prisma/migrations
+api-1  | 
+api-1  | Applying migration `20261104050057_init`
+api-1  | Applying migration `20261107000000_payment_momo_vnpay_cash`
+api-1  | Applying migration `20261107120000_payment_wallet_card_cash`
+api-1  | Applying migration `20261107150000_wallet_default_200k`
+api-1  | 
+api-1  | The following migration(s) have been applied:
+api-1  | 
+api-1  | migrations/
+api-1  |   └─ 20261104050057_init/
+api-1  |     └─ migration.sql
+api-1  |   └─ 20261107000000_payment_momo_vnpay_cash/
+api-1  |     └─ migration.sql
+api-1  |   └─ 20261107120000_payment_wallet_card_cash/
+api-1  |     └─ migration.sql
+api-1  |   └─ 20261107150000_wallet_default_200k/
+api-1  |     └─ migration.sql
+api-1  |       
+api-1  | All migrations have been successfully applied.
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:13:34 PM [32m    LOG[39m [38;5;3m[NestFactory] [39m[32mStarting Nest application...[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:13:34 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAppModule dependencies initialized[39m[38;5;3m +37ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:13:34 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPrismaModule dependencies initialized[39m[38;5;3m +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:13:34 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPassportModule dependencies initialized[39m[38;5;3m +0ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:13:34 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigHostModule dependencies initialized[39m[38;5;3m +5ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:13:34 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mTerminusModule dependencies initialized[39m[38;5;3m +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:13:34 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:13:34 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mHealthModule dependencies initialized[39m[38;5;3m +0ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:13:34 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mProductsModule dependencies initialized[39m[38;5;3m +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:13:34 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mCartModule dependencies initialized[39m[38;5;3m +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:13:34 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mOrderModule dependencies initialized[39m[38;5;3m +0ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:13:34 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPaymentModule dependencies initialized[39m[38;5;3m +0ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:13:34 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mJwtModule dependencies initialized[39m[38;5;3m +0ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:13:34 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mOrdersModule dependencies initialized[39m[38;5;3m +0ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:13:34 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAdminModule dependencies initialized[39m[38;5;3m +0ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:13:34 PM [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAuthModule dependencies initialized[39m[38;5;3m +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:13:34 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAuthController {/auth}:[39m[38;5;3m +9ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:13:34 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/auth/register, POST} route[39m[38;5;3m +8ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:13:34 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/auth/login, POST} route[39m[38;5;3m +0ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:13:34 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/auth/refresh, POST} route[39m[38;5;3m +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:13:34 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/auth/me, GET} route[39m[38;5;3m +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:13:34 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mProductsController {/products}:[39m[38;5;3m +0ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:13:34 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/products, GET} route[39m[38;5;3m +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:13:34 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/products/:id, GET} route[39m[38;5;3m +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:13:34 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mCartController {/cart}:[39m[38;5;3m +0ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:13:34 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/cart, GET} route[39m[38;5;3m +0ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:13:34 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/cart/items, POST} route[39m[38;5;3m +0ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:13:34 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/cart/items/:id, PATCH} route[39m[38;5;3m +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:13:34 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/cart/items/:id, DELETE} route[39m[38;5;3m +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:13:34 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/cart, DELETE} route[39m[38;5;3m +0ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:13:34 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mOrderController {/orders}:[39m[38;5;3m +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:13:34 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/orders, POST} route[39m[38;5;3m +0ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:13:34 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mOrdersController {/orders}:[39m[38;5;3m +0ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:13:34 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/orders, GET} route[39m[38;5;3m +0ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:13:34 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/orders/all, GET} route[39m[38;5;3m +0ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:13:34 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/orders/code/:code, GET} route[39m[38;5;3m +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:13:34 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/orders/:id, GET} route[39m[38;5;3m +0ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:13:34 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/orders/:id/cancel, POST} route[39m[38;5;3m +0ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:13:34 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/orders/:id/confirm-cash, POST} route[39m[38;5;3m +0ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:13:34 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/orders/:id/status, PATCH} route[39m[38;5;3m +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:13:34 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mPaymentController {/payments}:[39m[38;5;3m +0ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:13:34 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/payments, POST} route[39m[38;5;3m +0ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:13:34 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mHealthController {/health}:[39m[38;5;3m +0ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:13:34 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/health, GET} route[39m[38;5;3m +0ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:13:34 PM [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAdminController {/admin}:[39m[38;5;3m +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:13:34 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/admin/products, GET} route[39m[38;5;3m +0ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:13:34 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/admin/products, POST} route[39m[38;5;3m +0ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:13:34 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/admin/products/:id, PATCH} route[39m[38;5;3m +0ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:13:34 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/admin/products/:id/stock, POST} route[39m[38;5;3m +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:13:34 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/admin/toppings, GET} route[39m[38;5;3m +0ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:13:34 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/admin/toppings, POST} route[39m[38;5;3m +0ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:13:34 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/admin/toppings/:id, PATCH} route[39m[38;5;3m +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:13:34 PM [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/admin/reports/revenue, GET} route[39m[38;5;3m +0ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:13:35 PM [32m    LOG[39m [38;5;3m[NestApplication] [39m[32mNest application successfully started[39m[38;5;3m +767ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:13:35 PM [32m    LOG[39m [38;5;3m[Bootstrap] [39m[32mAPI đang chạy tại cổng 3001[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:13:36 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /health 200 +9ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:13:41 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /health 200 +2ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:13:46 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /health 200 +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:13:51 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /health 200 +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:13:57 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /health 200 +5ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:14:02 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /health 200 +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:14:07 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /health 200 +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:14:12 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /health 200 +2ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:14:17 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /health 200 +2ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:14:22 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /health 200 +2ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:14:28 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /health 200 +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:14:33 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /health 200 +0ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:14:38 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /health 200 +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:14:43 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /health 200 +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:14:48 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /health 200 +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:14:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /health 200 +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:14:59 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /health 200 +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:04 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /health 200 +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:09 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /health 200 +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:14 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /health 200 +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:19 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /health 200 +2ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:25 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /health 200 +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:30 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /health 200 +5ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:35 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /health 200 +3ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:41 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /health 200 +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:46 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /health 200 +7ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:49 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +592ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:49 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/login 200 +84ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:49 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /auth/me 200 +3ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:49 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /auth/register lỗi 400 +4ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:49 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /auth/register lỗi 400 +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:49 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +97ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:49 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /auth/register lỗi 409 +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:49 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +91ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:49 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /auth/login lỗi 401 +92ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:49 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/login 200 +83ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:50 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/login 200 +176ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:50 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/login 200 +177ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:50 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products 201 +13ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:50 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +96ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:50 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +21ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:50 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /payments 201 +9ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:50 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /orders/e6968a0d-8092-4af3-b2cb-8da029e86718 200 +5ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:50 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders/e6968a0d-8092-4af3-b2cb-8da029e86718/confirm-cash 201 +8ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:50 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /orders/e6968a0d-8092-4af3-b2cb-8da029e86718 200 +3ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:50 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /auth/me 200 +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:50 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products 201 +3ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:50 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +101ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:50 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +17ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:50 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /payments 201 +10ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:50 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /payments lỗi 409 +10ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:50 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /payments lỗi 409 +8ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:50 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /auth/me 200 +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:50 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products 201 +10ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:50 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +85ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:50 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +11ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:50 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /payments 201 +6ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:50 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders/4d2cdd8a-275e-49d3-89c4-117937eab6a5/confirm-cash 201 +12ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:50 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /orders/4d2cdd8a-275e-49d3-89c4-117937eab6a5/confirm-cash lỗi 409 +13ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:50 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /orders/4d2cdd8a-275e-49d3-89c4-117937eab6a5/confirm-cash lỗi 409 +24ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:50 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products 201 +8ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:50 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +96ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:50 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +11ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:50 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /orders/8f4f99c4-55fd-44c3-ba23-4991ba3e28cf/confirm-cash lỗi 409 +5ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:50 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /orders/8f4f99c4-55fd-44c3-ba23-4991ba3e28cf 200 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:50 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products 201 +3ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:50 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +86ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:50 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +8ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:50 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /payments 201 +6ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:50 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /admin/products 200 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:51 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /orders/ea5440cf-7bdc-4ca3-bf69-917c01ac1307 200 +8ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:51 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /admin/products 200 +3ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:51 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /orders/ea5440cf-7bdc-4ca3-bf69-917c01ac1307/confirm-cash lỗi 409 +2ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:51 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /payments lỗi 409 +6ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:51 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products 201 +5ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:51 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +87ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:51 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +7ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:51 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /payments 201 +7ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:51 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /auth/me 200 +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:51 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders/225cde06-c638-4432-a724-f3d234013749/cancel 201 +21ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:51 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /orders/225cde06-c638-4432-a724-f3d234013749/cancel lỗi 409 +25ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:51 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /orders/225cde06-c638-4432-a724-f3d234013749/cancel lỗi 409 +24ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:51 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /auth/me 200 +2ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:51 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /admin/products 200 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:51 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /orders/225cde06-c638-4432-a724-f3d234013749 200 +2ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:51 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products 201 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:51 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +96ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:51 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +11ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:51 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /payments 201 +26ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:51 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders/69827994-7254-436e-a50e-3480d027f731/cancel 201 +17ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:51 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /auth/me 200 +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:51 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /orders/69827994-7254-436e-a50e-3480d027f731 200 +2ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:51 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products 201 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:51 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +137ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:51 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +9ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:51 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /payments 201 +19ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:51 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +115ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:51 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /orders/3337d109-0417-47da-a8b5-ecb7e1b6d1f2/cancel lỗi 404 +3ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:51 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /health 200 +2ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:51 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /orders/3337d109-0417-47da-a8b5-ecb7e1b6d1f2/status 200 +8ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:51 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /orders/3337d109-0417-47da-a8b5-ecb7e1b6d1f2/cancel lỗi 409 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:51 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /admin/products/d1a9c566-4ad3-4c77-80aa-024cdb1bfda4 200 +50ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:51 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /admin/products/0f52f3c7-7456-4644-a3a9-d77e58afb67d 200 +51ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:51 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /admin/products/9a3a9b0b-0159-42ad-8cf8-d6254126767e 200 +81ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:51 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /admin/products/61679892-8ed2-446f-b7f4-84d47ef16cfb 200 +53ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:51 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /admin/products/64833128-5ce8-4ab0-8de5-360bb85e9d9d 200 +35ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:51 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /admin/products/ae308182-2212-49c3-917d-fd5567ee237e 200 +25ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:51 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /admin/products/b9c0b751-3dd9-461b-86fd-2f651ecfe302 200 +55ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:51 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /admin/products/3915d1fd-1f80-41a0-835b-43a615b401dd 200 +27ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:52 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/login 200 +86ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:52 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products 201 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:52 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products 201 +6ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:52 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +102ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:52 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +9ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:52 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /admin/products 200 +3ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:52 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products 201 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:52 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products 201 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:52 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +95ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:52 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /orders lỗi 400 +0ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:52 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /orders lỗi 400 +1ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:52 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /orders lỗi 400 +0ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:52 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /orders lỗi 400 +7ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:52 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /orders lỗi 400 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:52 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /admin/products 200 +3ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:52 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +88ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:52 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /orders lỗi 400 +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:52 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products 201 +9ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:52 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products 201 +8ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:52 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +93ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:52 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /orders lỗi 400 +6ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:52 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /admin/products 200 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:52 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /admin/products 200 +3ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:52 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products 201 +11ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:52 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +352ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:53 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +430ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:53 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +430ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:53 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +431ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:53 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +514ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:53 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +514ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:53 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +344ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +875ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +887ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +804ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +27ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +29ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +37ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /orders lỗi 400 +37ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /orders lỗi 400 +32ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /orders lỗi 400 +40ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /orders lỗi 400 +35ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /orders lỗi 400 +46ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /orders lỗi 400 +46ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /orders lỗi 400 +43ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /admin/products 200 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products 201 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products 201 +7ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +90ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +109ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +119ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +130ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +151ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +155ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +155ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +152ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +165ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +181ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +178ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +185ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +201ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +187ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +183ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +194ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +199ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +193ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +192ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +197ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +200ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +207ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +221ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +238ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +240ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +242ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +244ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +250ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +254ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +257ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +259ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +262ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +266ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +277ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +281ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +281ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +287ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +291ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +296ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +298ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +302ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /admin/products 200 +3ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /admin/products 200 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /admin/products/35f0c197-4bc5-4dfb-927a-eb80e00baa47 200 +23ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /admin/products/bab0e645-94fc-48c1-ba6f-414a5d6bef9e 200 +28ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /admin/products/bea02ba7-2add-4f3c-9e7d-22a277a4cf0a 200 +21ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /admin/products/8e8b1296-490f-46a7-848f-9fdbf88cd03e 200 +34ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /admin/products/37ed2e79-fbe4-46c8-b008-16ac855976cf 200 +32ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /admin/products/e32fd502-9412-4351-ad13-c6a0c192921b 200 +29ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /admin/products/9d3a4eea-4830-44ce-b6ce-e01e248b6c25 200 +40ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /admin/products/e4bff091-097b-4bd8-8a45-b6c2d646a38b 200 +42ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /admin/products/bb12e90d-87e4-455e-b929-076a5fca10f1 200 +43ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:55 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/login 200 +133ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:55 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products 201 +7ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:55 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +99ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:55 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +16ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:55 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /payments 201 +9ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:55 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /auth/me 200 +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:55 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /orders/882415be-8011-4463-9692-fed1e2c48bd2 200 +3ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:55 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products 201 +5ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:55 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +89ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:55 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +8ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:55 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /admin/products 200 +6ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:55 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /payments lỗi 402 +16ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:55 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /auth/me 200 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:55 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /orders/e7e05ebc-4f12-4e7f-bd64-ebd8567835c7 200 +3ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:55 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /admin/products 200 +3ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:55 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products 201 +40ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:55 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +87ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:55 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +9ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:55 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /payments 201 +7ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:55 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /auth/me 200 +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:55 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /orders/cf61ffb4-6a5a-4274-a177-3dca09d230d8 200 +2ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:55 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products 201 +8ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:55 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +85ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:55 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +8ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:55 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /payments lỗi 402 +9ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:55 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /orders/7a68d90e-e671-4d9f-a6b2-3bb498cde10f 200 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:55 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /admin/products 200 +4ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:55 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /payments lỗi 409 +6ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:55 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +7ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:55 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /payments 201 +7ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:55 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products 201 +3ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:55 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +97ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:56 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +18ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:56 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /payments lỗi 400 +1ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:56 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /payments lỗi 400 +0ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:56 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /payments lỗi 400 +1ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:56 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /payments lỗi 400 +1ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:56 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /payments lỗi 400 +0ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:56 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /orders/f453a2c5-4712-4ea9-be97-07a8a1a2a34b 200 +6ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:56 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products 201 +13ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:56 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +85ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:56 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +7ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:56 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +85ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:56 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /payments lỗi 404 +3ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:56 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /auth/me 200 +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:56 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products 201 +6ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:56 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +85ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:56 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +15ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:56 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /payments 201 +9ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:56 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /payments 201 +2ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:56 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /auth/me 200 +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:56 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products 201 +7ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:56 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +109ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:56 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +17ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:56 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /payments lỗi 402 +36ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:56 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /payments lỗi 402 +3ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:56 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products 201 +9ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:56 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +88ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:56 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +7ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:56 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /payments 201 +7ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:56 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +7ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:56 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /payments lỗi 409 +2ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:56 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products 201 +5ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:56 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +123ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:56 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +8ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:56 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /payments 201 +91ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:56 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /payments 201 +55ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:57 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /payments 201 +41ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:57 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /payments 201 +33ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:57 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /health 200 +6ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:57 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /payments 201 +112ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:57 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /payments 201 +113ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:57 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /payments 201 +83ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:57 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /payments 201 +97ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:57 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /auth/me 200 +2ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:57 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products 201 +13ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:57 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +91ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:57 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +7ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:57 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /payments 201 +46ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:57 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /payments lỗi 409 +56ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:57 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /payments lỗi 409 +59ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:57 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /payments lỗi 409 +56ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:57 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /payments lỗi 409 +57ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:57 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /payments lỗi 409 +54ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:57 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /payments lỗi 409 +53ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:57 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /payments lỗi 409 +70ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:57 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /auth/me 200 +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:57 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products 201 +13ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:57 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +85ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:57 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +7ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:57 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /payments lỗi 402 +26ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:57 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /payments lỗi 402 +46ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:57 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /payments lỗi 402 +48ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:57 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /payments lỗi 402 +41ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:57 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /payments lỗi 402 +42ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:57 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /payments lỗi 402 +41ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:57 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /payments lỗi 402 +43ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:57 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /payments lỗi 402 +52ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:57 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /admin/products 200 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:57 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products 201 +3ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:57 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +86ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:57 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +11ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:57 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +15ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:57 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /payments 201 +11ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:57 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /payments lỗi 402 +16ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:57 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /auth/me 200 +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:57 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /admin/products/52667373-62d9-4793-bc75-0d6a19eabe31 200 +32ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:57 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /admin/products/260ab98b-d946-43b8-a558-49c6632ff610 200 +35ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:57 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /admin/products/3387f6e6-2e31-4ff6-b2c8-9808c7534c64 200 +32ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:57 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /admin/products/de066531-c52f-4c37-b0dc-38ff265a8b46 200 +30ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:57 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /admin/products/f57b1c7c-1fcb-42c7-b30e-c24d564a11e0 200 +31ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:57 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /admin/products/718b9cac-263a-4d41-bb06-785f7bc6e050 200 +29ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:57 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /admin/products/c6e03a5c-9e77-47d7-86ef-4df2f3bc10fc 200 +34ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:57 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /admin/products/c020d04a-5857-4e9f-a4aa-a2d49cf834c2 200 +37ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:57 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /admin/products/798c4cc1-9e25-4a20-aae2-737b467b4d4c 200 +37ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:57 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /admin/products/66aa22fa-8937-4d95-b6ad-0eb8513cdba6 200 +37ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:57 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /admin/products/5c1403fc-d7fe-4adb-9062-e59b091a7482 200 +39ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:57 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /admin/products/8d0f9a81-2ef7-4675-bf14-e475d40eebe5 200 +35ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:57 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /admin/products/01c94877-7f92-4df5-9404-531818cdaaf6 200 +42ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:57 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/login 200 +161ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:57 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/login 200 +162ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:57 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products 201 +5ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +97ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +9ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPATCH /orders/5075a315-3e52-4735-baa1-3d90302aeb6e/status lỗi 409 +2ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /payments 201 +10ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPATCH /orders/5075a315-3e52-4735-baa1-3d90302aeb6e/status lỗi 409 +3ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /orders/5075a315-3e52-4735-baa1-3d90302aeb6e/status 200 +27ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /orders/5075a315-3e52-4735-baa1-3d90302aeb6e 200 +11ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /orders/5075a315-3e52-4735-baa1-3d90302aeb6e/status 200 +5ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /orders/5075a315-3e52-4735-baa1-3d90302aeb6e 200 +6ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /orders/5075a315-3e52-4735-baa1-3d90302aeb6e/status 200 +5ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /orders/5075a315-3e52-4735-baa1-3d90302aeb6e 200 +5ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPATCH /orders/5075a315-3e52-4735-baa1-3d90302aeb6e/status lỗi 409 +2ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products 201 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +86ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +7ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /orders/3d8db851-3dd9-4712-a8db-89dc7dc6336a 200 +5ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /admin/products 200 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /cart 200 +5ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products 201 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +83ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +89ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +7ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mGET /orders/12b347ff-8655-4547-9bc6-daa20e42c1ae lỗi 404 +3ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mGET /orders/code/BL-4702BA5F lỗi 404 +2ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /orders 200 +2ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /orders/all 200 +9ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /orders 200 +2ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +84ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /admin/products 200 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /admin/toppings 200 +2ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /admin/reports/revenue 200 +7ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products 201 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products 200 +3ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /admin/products/924bab40-68f8-41e7-92be-6a92d97fc22a 200 +9ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/924bab40-68f8-41e7-92be-6a92d97fc22a 200 +3ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPATCH /admin/products/924bab40-68f8-41e7-92be-6a92d97fc22a lỗi 400 +0ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPATCH /admin/products/924bab40-68f8-41e7-92be-6a92d97fc22a lỗi 400 +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /admin/products/924bab40-68f8-41e7-92be-6a92d97fc22a 200 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products 200 +1ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mGET /products/924bab40-68f8-41e7-92be-6a92d97fc22a lỗi 404 +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /admin/products 200 +6ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products 201 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products/cc66a8c9-ddf9-48ea-88c4-a82d39a1f800/stock 201 +5ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /admin/products/cc66a8c9-ddf9-48ea-88c4-a82d39a1f800/stock lỗi 400 +2ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /admin/products/cc66a8c9-ddf9-48ea-88c4-a82d39a1f800/stock lỗi 400 +0ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products/cc66a8c9-ddf9-48ea-88c4-a82d39a1f800/stock 201 +22ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products/cc66a8c9-ddf9-48ea-88c4-a82d39a1f800/stock 201 +35ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products/cc66a8c9-ddf9-48ea-88c4-a82d39a1f800/stock 201 +34ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products/cc66a8c9-ddf9-48ea-88c4-a82d39a1f800/stock 201 +32ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products/cc66a8c9-ddf9-48ea-88c4-a82d39a1f800/stock 201 +42ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products/cc66a8c9-ddf9-48ea-88c4-a82d39a1f800/stock 201 +62ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products/cc66a8c9-ddf9-48ea-88c4-a82d39a1f800/stock 201 +75ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products/cc66a8c9-ddf9-48ea-88c4-a82d39a1f800/stock 201 +69ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products/cc66a8c9-ddf9-48ea-88c4-a82d39a1f800/stock 201 +69ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products/cc66a8c9-ddf9-48ea-88c4-a82d39a1f800/stock 201 +66ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products/cc66a8c9-ddf9-48ea-88c4-a82d39a1f800/stock 201 +71ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products/cc66a8c9-ddf9-48ea-88c4-a82d39a1f800/stock 201 +68ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products/cc66a8c9-ddf9-48ea-88c4-a82d39a1f800/stock 201 +71ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products/cc66a8c9-ddf9-48ea-88c4-a82d39a1f800/stock 201 +70ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products/cc66a8c9-ddf9-48ea-88c4-a82d39a1f800/stock 201 +60ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /admin/products/cc66a8c9-ddf9-48ea-88c4-a82d39a1f800/stock lỗi 400 +48ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /admin/products/cc66a8c9-ddf9-48ea-88c4-a82d39a1f800/stock lỗi 400 +48ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /admin/products/cc66a8c9-ddf9-48ea-88c4-a82d39a1f800/stock lỗi 400 +46ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /admin/products/cc66a8c9-ddf9-48ea-88c4-a82d39a1f800/stock lỗi 400 +41ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /admin/products/cc66a8c9-ddf9-48ea-88c4-a82d39a1f800/stock lỗi 400 +36ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /admin/products 200 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products 201 +3ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +83ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/toppings 201 +2ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +8ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /admin/toppings/aecf3e1c-3956-4b16-94f0-68843387a749 200 +3ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /orders lỗi 400 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products 201 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:59 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +86ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:15:59 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mGET /admin/reports/revenue?days=5 lỗi 400 +0ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:59 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /admin/reports/revenue?days=7 200 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:59 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +9ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:59 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /admin/reports/revenue?days=7 200 +2ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:59 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /payments 201 +7ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:59 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /admin/reports/revenue?days=7 200 +2ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:59 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders/c9985b8e-f3d0-4aee-a356-9759f4fc9382/cancel 201 +12ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:59 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /admin/reports/revenue?days=7 200 +2ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:59 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /admin/products/73fba970-5133-4afa-a049-b4b28204f1aa 200 +22ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:59 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /admin/products/1adc136c-6c1f-4133-9388-6f26fae24e19 200 +24ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:59 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /admin/products/a2548998-aa2c-4864-8dcc-63a724837692 200 +21ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:59 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /admin/products/cc66a8c9-ddf9-48ea-88c4-a82d39a1f800 200 +25ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:59 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /admin/products/c9b02c25-af15-4d38-bc12-b78a923eab7b 200 +26ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:59 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /admin/products/924bab40-68f8-41e7-92be-6a92d97fc22a 200 +30ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:15:59 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /admin/products/589f713b-42d3-438d-8ba1-775de64c6d70 200 +28ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:02 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /health 200 +2ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:07 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /health 200 +2ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:12 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /health 200 +2ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:14 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/login 200 +86ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:14 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /admin/products 200 +6ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:15 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products 201 +39ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:15 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /admin/products 200 +10ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:16 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/login 200 +83ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:16 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /admin/products 200 +6ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:16 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products 200 +16ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:17 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /admin/products 200 +14ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:17 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products/0db2d244-01e9-4f9b-b66e-fbcf62495773/stock 201 +11ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:17 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /admin/products 200 +18ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:17 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /health 200 +6ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:16:17 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /admin/products/0db2d244-01e9-4f9b-b66e-fbcf62495773/stock lỗi 400 +14ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:18 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /admin/products/0db2d244-01e9-4f9b-b66e-fbcf62495773 200 +8ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:18 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /admin/products 200 +9ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:18 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products 200 +8ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:18 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /admin/reports/revenue?days=7 200 +5ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:18 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /admin/reports/revenue?days=30 200 +3ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:18 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/login 200 +91ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:19 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /admin/products/0db2d244-01e9-4f9b-b66e-fbcf62495773 200 +96ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:19 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/login 200 +102ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:21 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/login 200 +108ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:21 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products 200 +8ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:21 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/8729a7e0-3e9d-40f0-9bee-c9749719f1d8 200 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:22 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/login 200 +100ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:22 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products 201 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:22 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +91ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:22 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products 200 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:23 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /health 200 +3ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:23 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/c994c3bb-bd98-4dab-a873-6b78f6e93d62 200 +10ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:23 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/c994c3bb-bd98-4dab-a873-6b78f6e93d62 200 +12ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:24 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/login 200 +95ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:24 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/c994c3bb-bd98-4dab-a873-6b78f6e93d62 200 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:24 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +8ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:24 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/c994c3bb-bd98-4dab-a873-6b78f6e93d62 200 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:24 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /auth/me 200 +2ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:24 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /payments 201 +23ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:24 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /auth/me 200 +3ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:24 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/c994c3bb-bd98-4dab-a873-6b78f6e93d62 200 +5ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:24 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /orders/ba821c5f-cc1a-47ff-ba56-bd5b537eb8c3 200 +8ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:25 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /orders 200 +13ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:25 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /auth/me 200 +2ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:25 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /admin/products/c994c3bb-bd98-4dab-a873-6b78f6e93d62 200 +8ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:25 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products 201 +7ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:25 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +93ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:26 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/login 200 +106ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:26 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products 200 +5ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:26 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products 200 +6ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:26 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/f56e9c88-f38f-4dc0-8448-b380dc24f821 200 +6ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:27 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/f56e9c88-f38f-4dc0-8448-b380dc24f821 200 +8ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:27 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/f56e9c88-f38f-4dc0-8448-b380dc24f821 200 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:27 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +27ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:27 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/f56e9c88-f38f-4dc0-8448-b380dc24f821 200 +7ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:16:27 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /payments lỗi 402 +15ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:27 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/f56e9c88-f38f-4dc0-8448-b380dc24f821 200 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:27 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +11ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:27 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/f56e9c88-f38f-4dc0-8448-b380dc24f821 200 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:27 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /payments 201 +10ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:27 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/f56e9c88-f38f-4dc0-8448-b380dc24f821 200 +5ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:28 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /orders/8e053093-e9dd-488c-adc9-cab07604468c 200 +9ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:28 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /admin/products/f56e9c88-f38f-4dc0-8448-b380dc24f821 200 +17ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:28 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products 201 +5ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:28 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /health 200 +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:28 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +131ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:29 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/login 200 +104ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:29 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products 200 +9ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:29 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products 200 +6ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:29 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/aeb7592f-caaa-4c27-ac27-cfa4dcd8bfb4 200 +3ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:29 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/aeb7592f-caaa-4c27-ac27-cfa4dcd8bfb4 200 +9ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:16:29 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mGET /products/p-08 lỗi 400 +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:30 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +10ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:30 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/aeb7592f-caaa-4c27-ac27-cfa4dcd8bfb4 200 +5ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:30 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /auth/me 200 +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:30 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /payments 201 +9ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:30 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/aeb7592f-caaa-4c27-ac27-cfa4dcd8bfb4 200 +6ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:30 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /orders/e72d70e2-1fc4-4fb8-90ac-787c855f51ab 200 +7ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:30 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /auth/me 200 +2ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:30 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /admin/products/aeb7592f-caaa-4c27-ac27-cfa4dcd8bfb4 200 +10ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:30 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products 201 +8ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:30 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +102ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:31 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/login 200 +104ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:31 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products 200 +7ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:31 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products 200 +6ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:31 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/5a5a04c2-0427-4cde-800e-939f019cb89f 200 +7ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:31 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /admin/products/5a5a04c2-0427-4cde-800e-939f019cb89f 200 +7ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:32 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/5a5a04c2-0427-4cde-800e-939f019cb89f 200 +8ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:32 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/5a5a04c2-0427-4cde-800e-939f019cb89f 200 +3ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:32 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +11ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:32 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/5a5a04c2-0427-4cde-800e-939f019cb89f 200 +8ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:32 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /auth/me 200 +3ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:32 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /admin/products/5a5a04c2-0427-4cde-800e-939f019cb89f 200 +32ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:32 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products 201 +3ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:32 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +89ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:33 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/login 200 +105ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:33 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products 200 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:33 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products 200 +6ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:33 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /health 200 +3ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:34 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/33e3521e-368d-4f2b-a447-fa58ea162ff6 200 +2ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:34 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products/33e3521e-368d-4f2b-a447-fa58ea162ff6/stock 201 +5ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:34 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/33e3521e-368d-4f2b-a447-fa58ea162ff6 200 +15ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:34 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/33e3521e-368d-4f2b-a447-fa58ea162ff6 200 +8ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:16:34 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /orders lỗi 400 +8ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:34 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/33e3521e-368d-4f2b-a447-fa58ea162ff6 200 +3ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:34 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /admin/products/33e3521e-368d-4f2b-a447-fa58ea162ff6 200 +6ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:35 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/login 200 +94ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:35 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products 201 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:35 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +87ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:35 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/login 200 +110ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:36 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products 200 +7ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:36 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products 200 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:36 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/64ced71b-e0d4-4f8c-943f-32fa1845cf03 200 +5ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:36 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/64ced71b-e0d4-4f8c-943f-32fa1845cf03 200 +5ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:37 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/64ced71b-e0d4-4f8c-943f-32fa1845cf03 200 +6ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:37 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +17ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:37 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /payments 201 +10ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:37 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/64ced71b-e0d4-4f8c-943f-32fa1845cf03 200 +6ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:37 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /orders/c5ca4696-f88b-4cf5-b07a-7126acc1757e 200 +3ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:38 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/login 200 +106ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:38 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /orders/all 200 +14ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:38 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders/c5ca4696-f88b-4cf5-b07a-7126acc1757e/confirm-cash 201 +10ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:38 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /orders/all 200 +15ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:38 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /orders/c5ca4696-f88b-4cf5-b07a-7126acc1757e/status 200 +8ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:38 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /orders/c5ca4696-f88b-4cf5-b07a-7126acc1757e 200 +5ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:38 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /orders/all 200 +24ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:38 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /orders/c5ca4696-f88b-4cf5-b07a-7126acc1757e/status 200 +15ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:38 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /orders/all 200 +30ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:39 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /orders/c5ca4696-f88b-4cf5-b07a-7126acc1757e/status 200 +13ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:39 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /orders/all 200 +23ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:39 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /health 200 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:39 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /orders/c5ca4696-f88b-4cf5-b07a-7126acc1757e 200 +10ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:39 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /admin/products/64ced71b-e0d4-4f8c-943f-32fa1845cf03 200 +19ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:40 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/login 200 +89ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:40 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products 201 +7ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:40 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +88ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:40 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/login 200 +132ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:40 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products 200 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:41 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products 200 +3ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:41 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/4a5e49b6-8b32-43ea-94d3-642862f98b1c 200 +3ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:41 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/4a5e49b6-8b32-43ea-94d3-642862f98b1c 200 +6ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:41 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/4a5e49b6-8b32-43ea-94d3-642862f98b1c 200 +5ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:41 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +15ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:41 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/4a5e49b6-8b32-43ea-94d3-642862f98b1c 200 +8ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:41 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /auth/me 200 +2ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:41 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /payments 201 +12ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:42 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /auth/me 200 +10ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:42 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/4a5e49b6-8b32-43ea-94d3-642862f98b1c 200 +12ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:42 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /orders/3b88f359-a431-47bb-a2e0-0431cac2577c 200 +5ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:42 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders/3b88f359-a431-47bb-a2e0-0431cac2577c/cancel 201 +56ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:42 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /orders/3b88f359-a431-47bb-a2e0-0431cac2577c 200 +5ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:42 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products 200 +9ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:43 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/4a5e49b6-8b32-43ea-94d3-642862f98b1c 200 +3ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:43 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products 200 +17ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:43 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /admin/products/4a5e49b6-8b32-43ea-94d3-642862f98b1c 200 +5ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:44 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /health 200 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:45 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/login 200 +157ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:45 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /admin/products 200 +8ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:46 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products 201 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:46 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /admin/products 200 +8ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:46 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/login 200 +83ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:46 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /admin/products 200 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:46 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products 200 +8ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:47 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /admin/products 200 +12ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:47 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products/37e79543-3cb2-49de-93f9-e94d438ec65d/stock 201 +5ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:47 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /admin/products 200 +13ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:16:47 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /admin/products/37e79543-3cb2-49de-93f9-e94d438ec65d/stock lỗi 400 +6ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:47 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /admin/products/37e79543-3cb2-49de-93f9-e94d438ec65d 200 +18ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:47 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /admin/products 200 +34ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:48 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products 200 +3ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:48 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /admin/reports/revenue?days=7 200 +5ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:48 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /admin/reports/revenue?days=30 200 +8ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:48 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/login 200 +85ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:48 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /admin/products/37e79543-3cb2-49de-93f9-e94d438ec65d 200 +5ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:49 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/login 200 +149ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:49 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /orders/all 200 +67ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:49 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /health 200 +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:50 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/login 200 +181ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:51 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products 200 +8ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:51 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/8729a7e0-3e9d-40f0-9bee-c9749719f1d8 200 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:52 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/login 200 +84ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:52 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products 201 +92ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:52 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +90ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:52 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products 200 +3ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:53 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/84790fbd-34e9-4098-9d1d-43c294ec681f 200 +3ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:53 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/84790fbd-34e9-4098-9d1d-43c294ec681f 200 +11ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:53 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/84790fbd-34e9-4098-9d1d-43c294ec681f 200 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/login 200 +113ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/84790fbd-34e9-4098-9d1d-43c294ec681f 200 +2ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +11ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/84790fbd-34e9-4098-9d1d-43c294ec681f 200 +7ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /auth/me 200 +2ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /payments 201 +13ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /auth/me 200 +8ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/84790fbd-34e9-4098-9d1d-43c294ec681f 200 +19ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:54 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /orders/4fdbf264-f046-4d71-9ef9-0d7fcc3afb7b 200 +7ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:55 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /orders 200 +14ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:55 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /health 200 +3ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:55 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /auth/me 200 +2ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:55 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /admin/products/84790fbd-34e9-4098-9d1d-43c294ec681f 200 +7ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:55 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products 201 +45ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:55 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +96ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:56 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/login 200 +136ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:56 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products 200 +11ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:56 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products 200 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:56 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/7f1023f8-6d6d-477a-819f-914f25b1436c 200 +3ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:57 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/7f1023f8-6d6d-477a-819f-914f25b1436c 200 +6ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:57 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/7f1023f8-6d6d-477a-819f-914f25b1436c 200 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:57 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +12ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:57 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/7f1023f8-6d6d-477a-819f-914f25b1436c 200 +3ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:16:57 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /payments lỗi 402 +57ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:57 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/7f1023f8-6d6d-477a-819f-914f25b1436c 200 +5ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +24ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/7f1023f8-6d6d-477a-819f-914f25b1436c 200 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /payments 201 +14ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/7f1023f8-6d6d-477a-819f-914f25b1436c 200 +7ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /orders/dda1fdac-2059-4085-bb31-909a1c59f288 200 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /admin/products/7f1023f8-6d6d-477a-819f-914f25b1436c 200 +5ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products 201 +10ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:58 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +92ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:59 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/login 200 +104ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:59 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products 200 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:59 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products 200 +3ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:16:59 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/799afbee-4693-419e-a0c1-6bc676fa08b3 200 +5ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:00 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/799afbee-4693-419e-a0c1-6bc676fa08b3 200 +6ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:17:00 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mGET /products/p-08 lỗi 400 +0ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:00 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +19ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:00 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/799afbee-4693-419e-a0c1-6bc676fa08b3 200 +7ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:00 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /auth/me 200 +8ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:00 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /payments 201 +15ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:00 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /health 200 +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:00 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/799afbee-4693-419e-a0c1-6bc676fa08b3 200 +17ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:00 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /auth/me 200 +9ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:00 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /orders/5ce7d8d5-9fbc-4071-855c-59bd7fded0a2 200 +5ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:00 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /admin/products/799afbee-4693-419e-a0c1-6bc676fa08b3 200 +8ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:00 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products 201 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:00 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +89ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:01 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/login 200 +106ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:01 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products 200 +6ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:01 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products 200 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:02 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/4e0ef57c-6c14-4ec3-9360-9b2f8ff1f568 200 +3ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:02 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /admin/products/4e0ef57c-6c14-4ec3-9360-9b2f8ff1f568 200 +6ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:02 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/4e0ef57c-6c14-4ec3-9360-9b2f8ff1f568 200 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:02 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/4e0ef57c-6c14-4ec3-9360-9b2f8ff1f568 200 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:02 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +12ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:03 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/4e0ef57c-6c14-4ec3-9360-9b2f8ff1f568 200 +15ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:03 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /admin/products/4e0ef57c-6c14-4ec3-9360-9b2f8ff1f568 200 +17ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:03 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /auth/me 200 +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:03 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products 201 +6ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:03 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +131ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:03 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/login 200 +128ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:04 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products 200 +5ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:04 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products 200 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:04 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/33669b40-bef2-4fdc-be7d-0a1db436c985 200 +10ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:04 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products/33669b40-bef2-4fdc-be7d-0a1db436c985/stock 201 +3ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:04 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/33669b40-bef2-4fdc-be7d-0a1db436c985 200 +3ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:04 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/33669b40-bef2-4fdc-be7d-0a1db436c985 200 +3ms[39m
+api-1  | [33m[Nest] 32  - [39m11/29/2026, 5:17:04 PM [33m   WARN[39m [38;5;3m[HTTP] [39m[33mPOST /orders lỗi 400 +5ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:04 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/33669b40-bef2-4fdc-be7d-0a1db436c985 200 +3ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:04 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /admin/products/33669b40-bef2-4fdc-be7d-0a1db436c985 200 +6ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:05 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/login 200 +104ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:05 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products 201 +3ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:05 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +85ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:05 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/login 200 +198ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:05 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products 200 +5ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:06 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /health 200 +2ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:06 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products 200 +9ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:06 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/3e9b6333-cbbd-4747-9ecd-e167f2f8cbdc 200 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:06 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/3e9b6333-cbbd-4747-9ecd-e167f2f8cbdc 200 +5ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:06 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/3e9b6333-cbbd-4747-9ecd-e167f2f8cbdc 200 +5ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:07 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +18ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:07 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /payments 201 +49ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:07 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/3e9b6333-cbbd-4747-9ecd-e167f2f8cbdc 200 +11ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:07 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /orders/effac8c9-d8f2-4310-9bf3-596e19f9a395 200 +7ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:08 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/login 200 +169ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:08 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /orders/all 200 +22ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:08 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders/effac8c9-d8f2-4310-9bf3-596e19f9a395/confirm-cash 201 +9ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:08 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /orders/all 200 +10ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:09 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /orders/effac8c9-d8f2-4310-9bf3-596e19f9a395/status 200 +17ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:09 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /orders/effac8c9-d8f2-4310-9bf3-596e19f9a395 200 +9ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:09 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /orders/all 200 +33ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:09 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /orders/effac8c9-d8f2-4310-9bf3-596e19f9a395/status 200 +9ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:09 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /orders/all 200 +21ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:09 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /orders/effac8c9-d8f2-4310-9bf3-596e19f9a395/status 200 +12ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:09 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /orders/all 200 +24ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:09 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /orders/effac8c9-d8f2-4310-9bf3-596e19f9a395 200 +5ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:10 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /admin/products/3e9b6333-cbbd-4747-9ecd-e167f2f8cbdc 200 +11ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:10 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/login 200 +96ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:10 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /admin/products 201 +5ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:10 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/register 201 +97ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:11 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /auth/login 200 +142ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:11 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products 200 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:11 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /health 200 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:11 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products 200 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:11 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/730dc851-723a-40ca-b31b-4984952919d8 200 +6ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:12 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/730dc851-723a-40ca-b31b-4984952919d8 200 +5ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:12 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/730dc851-723a-40ca-b31b-4984952919d8 200 +3ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:12 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders 201 +16ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:12 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/730dc851-723a-40ca-b31b-4984952919d8 200 +10ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:12 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /auth/me 200 +3ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:12 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /payments 201 +9ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:12 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /auth/me 200 +6ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:12 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/730dc851-723a-40ca-b31b-4984952919d8 200 +8ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:12 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /orders/b33e92b3-65a1-418c-9075-839426287f7b 200 +5ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:12 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPOST /orders/b33e92b3-65a1-418c-9075-839426287f7b/cancel 201 +25ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:12 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /orders/b33e92b3-65a1-418c-9075-839426287f7b 200 +3ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:13 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products 200 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:13 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products/730dc851-723a-40ca-b31b-4984952919d8 200 +3ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:14 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /products 200 +4ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:14 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mPATCH /admin/products/730dc851-723a-40ca-b31b-4984952919d8 200 +6ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:16 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /health 200 +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:21 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /health 200 +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:26 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /health 200 +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:32 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /health 200 +2ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:37 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /health 200 +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:42 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /health 200 +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:47 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /health 200 +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:52 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /health 200 +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:17:57 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /health 200 +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:18:03 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /health 200 +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:18:08 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /health 200 +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:18:13 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /health 200 +1ms[39m
+api-1  | [32m[Nest] 32  - [39m11/29/2026, 5:18:18 PM [32m    LOG[39m [38;5;3m[HTTP] [39m[32mGET /health 200 +1ms[39m

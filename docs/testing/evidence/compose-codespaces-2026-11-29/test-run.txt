@@ -1,0 +1,108 @@
+
+> brewlite-tests@0.1.0 test
+> npm run test:unit && npm run test:integration && npm run test:e2e
+
+
+> brewlite-tests@0.1.0 test:unit
+> node --test unit/*.test.mjs
+
+✔ Healthy old API must fail when an expected SHA is requested (35.08774ms)
+✔ Matching API with stale web must fail SHA verification (2.129512ms)
+✔ Matching SHA cannot hide a database outage (0.522384ms)
+✔ Matching API, web, database and menu succeed (1.28657ms)
+✔ A successful products HTTP response with an empty catalogue is not ready (0.625019ms)
+✔ HTTP 503 is not accepted as successful health (0.398774ms)
+✔ Legacy application can smoke without version endpoints and never claims a verified SHA (2.489684ms)
+✔ Polling stale SHA is bounded and fails instead of reporting deployment success (1.269248ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 122.569431
+
+> brewlite-tests@0.1.0 test:integration
+> node --test --test-concurrency=1 "integration/**/*.test.mjs"
+
+✔ INT-T01: đăng ký rồi đăng nhập nhận JWT, ví khởi tạo 200.000đ (769.899847ms)
+✔ INT-T01: đăng ký sai dữ liệu hoặc trùng email bị từ chối (138.063297ms)
+✔ INT-T01: sai mật khẩu và token không hợp lệ đều 401 (284.686681ms)
+✔ INT-T04: tiền mặt: đơn chờ thu, nhân viên xác nhận thì đơn PAID (399.60076ms)
+✔ INT-T04: đang chờ tiền mặt thì không trả thêm bằng ví, thẻ (177.693931ms)
+✔ INT-T04: xác nhận tiền mặt: nhiều nhân viên cùng lúc chỉ một lần được, đơn không chọn tiền mặt bị từ chối (288.676821ms)
+✔ INT-T04: đơn quá 15 phút chưa thanh toán tự huỷ, trả kho, không xác nhận được nữa (175.970797ms)
+✔ INT-T04: huỷ đơn đã trả bằng ví: hoàn số dư, trả kho, chỉ hoàn một lần (160.571562ms)
+✔ INT-T04: huỷ đơn đã trả bằng thẻ: giao dịch REFUNDED, số dư ví không đổi (182.916467ms)
+✔ INT-T04: không huỷ được đơn của người khác và đơn đã bắt đầu pha chế (324.568124ms)
+✔ INT-T02: tạo đơn cần đăng nhập (134.600091ms)
+✔ INT-T02: tạo đơn trong transaction: tính giá ở server, trừ kho, trạng thái chờ thanh toán (141.963179ms)
+✔ INT-T02: dữ liệu sai bị từ chối và không trừ kho (150.981487ms)
+✔ INT-T02: id sai định dạng từ giỏ cũ: báo tiếng Việt, không lộ lỗi kỹ thuật (94.60454ms)
+✔ INT-T02: hết hàng trả 400 OUT_OF_STOCK, rollback cả các món khác trong đơn (142.500407ms)
+✔ INT-T02: nhiều người đặt cùng lúc không làm âm kho (1601.822058ms)
+✔ INT-T02: đơn đồng thời có thứ tự món ngược nhau không bị deadlock (608.094242ms)
+✔ INT-T03: trả bằng ví thành công: trừ số dư, đơn PAID (345.211382ms)
+✔ INT-T03: ví không đủ tiền: 402, huỷ đơn, trả kho, không trừ số dư (159.930983ms)
+✔ INT-T03: trả bằng thẻ thành công, không đụng tới ví (161.974802ms)
+✔ INT-T03: thẻ bị từ chối: 402, huỷ đơn, trả kho; thử lại bằng đơn mới thì thành công (157.937822ms)
+✔ INT-T03: dữ liệu thanh toán sai bị từ chối, đơn vẫn chờ (158.923307ms)
+✔ INT-T03: không trả được đơn của người khác (222.431461ms)
+✔ INT-T03: gửi lại cùng Idempotency-Key trả kết quả cũ, không trừ tiền lần 2 (138.289529ms)
+✔ INT-T03: gửi lại key của lần thất bại vẫn trả 402 (196.151833ms)
+✔ INT-T03: cùng key cho đơn khác bị từ chối (135.448644ms)
+✔ INT-T03: 8 request song song cùng key: mọi request nhận kết quả cũ, trừ tiền một lần (288.722493ms)
+✔ INT-T03: 8 request song song khác key: chỉ một lần thành công (204.704045ms)
+✔ INT-T03: 8 request thất bại song song cùng key: chỉ trả kho một lần (187.707576ms)
+✔ INT-T03: ví chỉ đủ một đơn: hai đơn trả song song không làm âm số dư (137.945054ms)
+✔ INT-T05: nhân viên chuyển trạng thái đơn đúng thứ tự, khách không đổi được (434.625924ms)
+✔ INT-T05: chỉ khách hàng mới đặt được đơn và thanh toán (139.878453ms)
+✔ INT-T05: khách chỉ thấy đơn của mình; nhân viên thấy tất cả, kèm tên khách (221.131953ms)
+✔ INT-T05: trang quản lý chỉ dành cho quản lý (119.719309ms)
+✔ INT-T05: quản lý thêm, sửa, ẩn món; món cập nhật trên menu khách (55.979796ms)
+✔ INT-T05: chỉnh kho không làm âm và an toàn khi đồng thời (154.283485ms)
+✔ INT-T05: topping ẩn không còn chọn được khi đặt đơn (119.263224ms)
+✔ INT-T05: doanh thu chỉ tính đơn đã trả, không tính đơn chờ và đơn huỷ (149.322743ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10563.584702
+
+> brewlite-tests@0.1.0 test:e2e
+> playwright test
+
+
+Running 20 tests using 1 worker
+
+  ✓   1 [mobile-chromium] › e2e/admin.spec.mjs:5:1 › E2E-T05: quản lý thêm món, món lên menu, chỉnh kho, ẩn món và xem doanh thu (8.0s)
+  ✓   2 [mobile-chromium] › e2e/admin.spec.mjs:64:1 › E2E-T05: nhân viên không vào được trang quản lý (1.1s)
+  ✓   3 [mobile-chromium] › e2e/admin.spec.mjs:70:1 › E2E-T05: nhân viên chỉ xem món, không có giỏ hàng và không đặt đơn được (1.8s)
+  ✓   4 [mobile-chromium] › e2e/checkout.spec.mjs:25:1 › E2E-T01: từ menu đến xác nhận đơn bằng ví, gồm bước chưa đăng nhập (3.0s)
+  ✓   5 [mobile-chromium] › e2e/checkout.spec.mjs:77:1 › E2E-T02: thẻ bị từ chối báo lỗi, giữ giỏ, thử lại bằng thẻ khác thành công (3.0s)
+  ✓   6 [mobile-chromium] › e2e/checkout.spec.mjs:107:1 › E2E-T06: giỏ còn món cũ không có trên hệ thống: tự bỏ, báo khách, đặt được món còn lại (2.2s)
+  ✓   7 [mobile-chromium] › e2e/checkout.spec.mjs:142:1 › E2E-T06: quản lý đổi giá sau khi khách thêm vào giỏ: giỏ hiện giá mới, đúng số tiền bị trừ (2.1s)
+  ✓   8 [mobile-chromium] › e2e/checkout.spec.mjs:159:1 › E2E-T03: món vừa hết hàng khi đặt đơn thì báo lỗi và dẫn về giỏ (2.4s)
+  ✓   9 [mobile-chromium] › e2e/staff.spec.mjs:5:1 › E2E-T04: trả tiền mặt, quầy xác nhận và xử lý đơn, khách thấy trạng thái mới (4.9s)
+  ✓  10 [mobile-chromium] › e2e/staff.spec.mjs:51:1 › E2E-T04: khách hủy đơn đã trả, không vào được màn hình quầy (3.6s)
+  ✓  11 [desktop-chromium] › e2e/admin.spec.mjs:5:1 › E2E-T05: quản lý thêm món, món lên menu, chỉnh kho, ẩn món và xem doanh thu (4.4s)
+  ✓  12 [desktop-chromium] › e2e/admin.spec.mjs:64:1 › E2E-T05: nhân viên không vào được trang quản lý (1.1s)
+  ✓  13 [desktop-chromium] › e2e/admin.spec.mjs:70:1 › E2E-T05: nhân viên chỉ xem món, không có giỏ hàng và không đặt đơn được (2.0s)
+  ✓  14 [desktop-chromium] › e2e/checkout.spec.mjs:25:1 › E2E-T01: từ menu đến xác nhận đơn bằng ví, gồm bước chưa đăng nhập (3.2s)
+  ✓  15 [desktop-chromium] › e2e/checkout.spec.mjs:77:1 › E2E-T02: thẻ bị từ chối báo lỗi, giữ giỏ, thử lại bằng thẻ khác thành công (3.2s)
+  ✓  16 [desktop-chromium] › e2e/checkout.spec.mjs:107:1 › E2E-T06: giỏ còn món cũ không có trên hệ thống: tự bỏ, báo khách, đặt được món còn lại (2.2s)
+  ✓  17 [desktop-chromium] › e2e/checkout.spec.mjs:142:1 › E2E-T06: quản lý đổi giá sau khi khách thêm vào giỏ: giỏ hiện giá mới, đúng số tiền bị trừ (2.2s)
+  ✓  18 [desktop-chromium] › e2e/checkout.spec.mjs:159:1 › E2E-T03: món vừa hết hàng khi đặt đơn thì báo lỗi và dẫn về giỏ (1.8s)
+  ✓  19 [desktop-chromium] › e2e/staff.spec.mjs:5:1 › E2E-T04: trả tiền mặt, quầy xác nhận và xử lý đơn, khách thấy trạng thái mới (5.2s)
+  ✓  20 [desktop-chromium] › e2e/staff.spec.mjs:51:1 › E2E-T04: khách hủy đơn đã trả, không vào được màn hình quầy (4.3s)
+
+  20 passed (1.2m)
+
+To open last HTML report run:
+
+  npx playwright show-report
+
