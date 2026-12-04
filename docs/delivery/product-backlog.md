@@ -40,9 +40,9 @@ Sprint Goal: hoàn thành luồng end-to-end, tự động hóa đóng gói và 
 | PB-19 | Là quản lý, tôi muốn xem doanh thu | FR-11 | Could | TV4, TV5 | Done | `GET /admin/reports/revenue` |
 | PB-20 | Là nhóm, tôi cần unit, integration và E2E test | Task 5.2 | Must | TV6 | Done | [PR #18](https://github.com/Nashando/BrewLite-SWE-project/pull/18), `tests/`, [QA report](../testing/qa-report-2026-11-15.md) |
 | PB-21 | Là nhóm, tôi cần `docker-compose.yml` chạy web, API, DB và `GET /health` | Task 5.2, NFR-05 | Must | TV3, TV5, TV6 | Done | `docker-compose.yml`, `apps/api/src/health`; chạy thật trên Codespaces 15/11: [compose-codespaces](../testing/evidence/compose-codespaces/README.md) |
-| PB-22 | Là nhóm, tôi cần CD: build image, push registry, deploy, smoke test, rollback | Task 5.3, NFR-04 | Must | TV3, TV6 | Review — cần một run CD thật của tag mới | `.github/workflows/cd.yml`, [deployment.md](../deployment.md) |
+| PB-22 | Là nhóm, tôi cần CD: build image, push registry, deploy, smoke test, rollback | Task 5.3, NFR-04 | Must | TV3, TV6 | Done | `.github/workflows/cd.yml`, [deployment.md](../deployment.md), [CD run v1.0.3](https://github.com/Nashando/BrewLite-SWE-project/actions/runs/43704464168) |
 | PB-23 | Là giảng viên, tôi muốn truy cập bản production qua HTTPS | Task 5.4, NFR-04 | Must | TV3 | Done | https://brewlite-swe-project-web.vercel.app |
-| PB-24 | Là nhóm, tôi cần release notes, video demo, Sprint Review và Retrospective | Task 5.4 | Must | TV6, cả nhóm | In progress — Retro chờ nhóm chốt hành động | [release-notes.md](../release-notes.md), [demo](demo-evidence.md), [sprint-review.md](sprint-review.md), [sprint-retrospective.md](sprint-retrospective.md) |
+| PB-24 | Là nhóm, tôi cần release notes, video demo, Sprint Review và Retrospective | Task 5.4 | Must | TV6, cả nhóm | Done | [release-notes.md](../release-notes.md), [GitHub Release v1.0.3](https://github.com/Nashando/BrewLite-SWE-project/releases/tag/v1.0.3), [demo](demo-evidence.md), [sprint-review.md](sprint-review.md); Sprint Retrospective nằm trong báo cáo Assignment 2 |
 | PB-25 | Sửa tràn ngang trang chi tiết món ở màn hình 375 px | NFR-03 | Should | TV4 | To do | [qa-report](../testing/qa-report-2026-11-15.md), `docs/testing/evidence/product-375-finding.png` |
 
 ## Ngoài phạm vi / Won't (MVP)

@@ -241,7 +241,7 @@ Dự án áp dụng quy chuẩn phát triển và kiểm soát chất lượng n
 Toàn bộ tài liệu kỹ thuật được lưu trữ trong thư mục `docs/`:
 
 - 🗓️ [Sprint Review hai Sprint](./docs/delivery/sprint-review.md) và [minh chứng demo/lịch sử](./docs/delivery/sprint-evidence.md)
-- 🗂️ [Product Backlog](./docs/delivery/product-backlog.md) và [Sprint Retrospective](./docs/delivery/sprint-retrospective.md)
+- 🗂️ [Product Backlog](./docs/delivery/product-backlog.md); Sprint Retrospective nằm trong báo cáo Assignment 2
 - ✅ [Minh chứng CI](./docs/testing/ci-evidence.md) và [Docker Compose chạy thật trên Codespaces](./docs/testing/evidence/compose-codespaces/README.md)
 - 📋 [Đặc tả Yêu cầu Phần mềm (SRS)](./docs/requirements/SRS.md) và [Ma trận truy vết](./docs/traceability-matrix.md)
 - 📜 [Đặc tả Use-case UC-CHECKOUT](./docs/requirements/use-case-checkout.md)

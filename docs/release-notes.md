@@ -12,6 +12,7 @@ Sáu commit sau tag `v1.0.3`, **không đổi code ứng dụng, Prisma schema, 
 - `4288224` (29/11): viết lại [SRS](requirements/SRS.md) (tách FR-05.1/FR-05.2, NFR-05 Tính sẵn sàng, mã Won't W-01–W-04) và [ma trận truy vết](traceability-matrix.md) theo mẫu mục 8.1.
 - `b184b80` (29/11): thêm `.gitleaksignore` cho một báo nhầm của secret scan (Docker image ID trong log `docker compose ps`).
 - `b0d8258` (04/12): merge [PR #29](https://github.com/Nashando/BrewLite-SWE-project/pull/29).
+- 05/12: cập nhật release notes cho v1.0.3; Product Backlog ghi PB-22 và PB-24 là Done; bỏ `docs/delivery/sprint-retrospective.md` khỏi repo, Sprint Retrospective nằm trong báo cáo Assignment 2.
 
 ## v1.0.3 — tag tại 24d3ef9 (bản nộp Assignment 2)
 
