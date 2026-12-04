@@ -18,7 +18,7 @@ Sáu commit sau tag `v1.0.3`, **không đổi code ứng dụng, Prisma schema, 
 - **Commit:** `24d3ef9493f849689f63f6385d721bef63e3bd79` (merge [PR #28](https://github.com/Nashando/BrewLite-SWE-project/pull/28)), ngày 15/11/2026.
 - **GitHub Release:** [BrewLite v1.0.3](https://github.com/Nashando/BrewLite-SWE-project/releases/tag/v1.0.3), phát hành ngày 05/12/2026.
 - **CD:** [run 43704464168](https://github.com/Nashando/BrewLite-SWE-project/actions/runs/43704464168) thành công: `quality` → `image` → `deploy-api` → `smoke-test` đều đạt; `rollback-guide` được bỏ qua vì không có job lỗi. Đây là lần đầu job `image` chạy.
-- **Docker image API (GHCR, công khai):** `ghcr.io/nashando/brewlite-api:1.0.3` và `ghcr.io/nashando/brewlite-api:sha-24d3ef9493f849689f63f6385d721bef63e3bd79`, cùng digest `sha256:dc047c492a6236b1674c0c702a9210313bf5beef8bdbe999ac36338fc502455a`. Render vẫn build Node runtime từ Git đúng commit này (Hướng A trong [ADR 007](architecture/adr/007-cicd-and-deployment-strategy.md)); image là artifact có phiên bản để truy vết và rollback.
+- **Docker image API (GHCR, công khai):** repository `ghcr.io/nashando/brewlite-api`, hai tag `1.0.3` và `sha-24d3ef9493f849689f63f6385d721bef63e3bd79`, cùng digest `sha256:dc047c492a6236b1674c0c702a9210313bf5beef8bdbe999ac36338fc502455a`. Render vẫn build Node runtime từ Git đúng commit này (Hướng A trong [ADR 007](architecture/adr/007-cicd-and-deployment-strategy.md)); image là artifact có phiên bản để truy vết và rollback.
 - **Code ứng dụng:** không đổi so với `v1.0.2` (và so với `9808d37` ngày 14/11). Thay đổi chỉ ở workflow, README và tài liệu.
 
 ### Thay đổi so với v1.0.2
