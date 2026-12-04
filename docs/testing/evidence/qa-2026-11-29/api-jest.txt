@@ -1,0 +1,15 @@
+PASS test/products.e2e-spec.ts (11.176 s)
+PASS src/auth/auth.service.spec.ts
+PASS src/admin/admin-catalog.service.spec.ts
+PASS src/products/products.service.spec.ts
+PASS src/payment/payment.service.spec.ts
+PASS src/orders/orders.service.spec.ts
+PASS src/common/pricing.spec.ts
+PASS src/order/order.service.spec.ts
+PASS src/admin/admin-reports.service.spec.ts
+
+Test Suites: 9 passed, 9 total
+Tests:       56 passed, 56 total
+Snapshots:   0 total
+Time:        22.445 s, estimated 85 s
+Ran all test suites.

@@ -1,0 +1,492 @@
+The CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.
+
+ RUN  v2.1.9 D:/SWE/BrewLite-ban-sua-v2/apps/web
+
+(node:41196) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:28136) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11048) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:26056) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:24104) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:7280) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:34384) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:9780) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3400) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:13300) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:38456) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ src/features/cart/__tests__/cartStore.test.ts (7 tests | 7 failed) 32ms
+   × cart store > thêm món mới thành một dòng 8ms
+     → Cannot read properties of undefined (reading 'clear')
+   × cart store > gộp dòng khi cùng món, size và topping 1ms
+     → Cannot read properties of undefined (reading 'clear')
+   × cart store > tách dòng khi khác size hoặc topping 1ms
+     → Cannot read properties of undefined (reading 'clear')
+   × cart store > không vượt quá số lượng tối đa 1ms
+     → Cannot read properties of undefined (reading 'clear')
+   × cart store > đổi số lượng và giới hạn trong khoảng 1..MAX 2ms
+     → Cannot read properties of undefined (reading 'clear')
+   × cart store > xóa một dòng và xóa toàn bộ giỏ 1ms
+     → Cannot read properties of undefined (reading 'clear')
+   × cart store > lưu giỏ vào localStorage và đọc lại được 1ms
+     → Cannot read properties of undefined (reading 'clear')
+ ✓ src/lib/__tests__/apiClient.test.ts (8 tests) 159ms
+ ❯ src/features/cart/__tests__/cartSync.test.tsx (10 tests | 5 failed) 24ms
+   × Giỏ hàng tự đối chiếu với API > món không còn (404) bị bỏ khỏi giỏ kèm thông báo 4ms
+     → Cannot read properties of undefined (reading 'clear')
+   × Giỏ hàng tự đối chiếu với API > id sai định dạng từ dữ liệu cũ (400) cũng bị bỏ 1ms
+     → Cannot read properties of undefined (reading 'clear')
+   × Giỏ hàng tự đối chiếu với API > giá đổi thì cập nhật giỏ và báo cho khách 2ms
+     → Cannot read properties of undefined (reading 'clear')
+   × Giỏ hàng tự đối chiếu với API > lỗi máy chủ hoặc mất mạng thì giữ nguyên giỏ 1ms
+     → Cannot read properties of undefined (reading 'clear')
+   × Giỏ hàng tự đối chiếu với API > dữ liệu khớp thì không hiện thông báo 1ms
+     → Cannot read properties of undefined (reading 'clear')
+ ❯ src/features/cart/__tests__/CartScreen.test.tsx (7 tests | 7 failed) 21ms
+   × CartScreen > hiển thị loading khi chưa đọc xong giỏ từ localStorage 6ms
+     → Cannot read properties of undefined (reading 'clear')
+   × CartScreen > quản lý không dùng được giỏ hàng 1ms
+     → Cannot read properties of undefined (reading 'clear')
+   × CartScreen > hiển thị trạng thái giỏ trống kèm đường dẫn về menu 1ms
+     → Cannot read properties of undefined (reading 'clear')
+   × CartScreen > hiển thị các dòng, tùy chọn và tổng tiền 1ms
+     → Cannot read properties of undefined (reading 'clear')
+   × CartScreen > cập nhật tổng tiền khi tăng giảm số lượng 2ms
+     → Cannot read properties of undefined (reading 'clear')
+   × CartScreen > xóa một dòng khỏi giỏ 1ms
+     → Cannot read properties of undefined (reading 'clear')
+   × CartScreen > về trạng thái trống khi xóa dòng cuối cùng 1ms
+     → Cannot read properties of undefined (reading 'clear')
+ ❯ src/features/product/__tests__/ProductDetailScreen.test.tsx (11 tests | 11 failed) 44ms
+   × ProductDetailScreen > hiển thị trạng thái loading khi đang tải 16ms
+     → Cannot read properties of undefined (reading 'clear')
+   × ProductDetailScreen > hiển thị size, topping và chọn sẵn size đầu tiên 2ms
+     → Cannot read properties of undefined (reading 'clear')
+   × ProductDetailScreen > cập nhật giá khi đổi size, thêm topping và đổi số lượng 1ms
+     → Cannot read properties of undefined (reading 'clear')
+   × ProductDetailScreen > nhân viên chỉ xem món, không thêm vào giỏ được 1ms
+     → Cannot read properties of undefined (reading 'clear')
+   × ProductDetailScreen > không cho giảm số lượng dưới 1 1ms
+     → Cannot read properties of undefined (reading 'clear')
+   × ProductDetailScreen > thêm vào giỏ với đúng lựa chọn và hiện thông báo 2ms
+     → Cannot read properties of undefined (reading 'clear')
+   × ProductDetailScreen > món không có size (bánh) vẫn thêm được vào giỏ 2ms
+     → Cannot read properties of undefined (reading 'clear')
+   × ProductDetailScreen > món hết hàng không thêm được vào giỏ 2ms
+     → Cannot read properties of undefined (reading 'clear')
+   × ProductDetailScreen > hiển thị "không tìm thấy" khi món không tồn tại 1ms
+     → Cannot read properties of undefined (reading 'clear')
+   × ProductDetailScreen > hiển thị "không tìm thấy" khi id sai định dạng (API trả 400) 2ms
+     → Cannot read properties of undefined (reading 'clear')
+   × ProductDetailScreen > hiển thị lỗi máy chủ và cho phép thử lại 1ms
+     → Cannot read properties of undefined (reading 'clear')
+ ❯ src/features/auth/__tests__/auth.test.tsx (20 tests | 20 failed) 61ms
+   × LoginForm > báo lỗi khi bỏ trống các ô 17ms
+     → Cannot read properties of undefined (reading 'clear')
+   × LoginForm > báo lỗi khi email không hợp lệ 2ms
+     → Cannot read properties of undefined (reading 'clear')
+   × LoginForm > hiển thị lỗi từ server khi sai mật khẩu 1ms
+     → Cannot read properties of undefined (reading 'clear')
+   × LoginForm > lưu phiên và chuyển về menu khi đăng nhập đúng 2ms
+     → Cannot read properties of undefined (reading 'clear')
+   × LoginForm > chuyển hướng sau đăng nhập: next=/checkout -> /checkout 2ms
+     → Cannot read properties of undefined (reading 'clear')
+   × LoginForm > chuyển hướng sau đăng nhập: next=//evil.com -> /menu 2ms
+     → Cannot read properties of undefined (reading 'clear')
+   × LoginForm > chuyển hướng sau đăng nhập: next=https://evil.com -> /menu 1ms
+     → Cannot read properties of undefined (reading 'clear')
+   × Đăng xuất > bấm Đăng xuất thì xóa giỏ và phiên, kể cả trong localStorage 1ms
+     → Cannot read properties of undefined (reading 'clear')
+   × Đăng xuất > phiên hết hạn (401) thì đăng xuất nhưng giữ giỏ để đăng nhập lại thanh toán tiếp 2ms
+     → Cannot read properties of undefined (reading 'clear')
+   × Nhân viên và quản lý không đặt đơn > STAFF không thấy Đơn của tôi và giỏ hàng 1ms
+     → Cannot read properties of undefined (reading 'clear')
+   × Nhân viên và quản lý không đặt đơn > MANAGER không thấy Đơn của tôi và giỏ hàng 1ms
+     → Cannot read properties of undefined (reading 'clear')
+   × Nhân viên và quản lý không đặt đơn > khách và người chưa đăng nhập vẫn thấy giỏ hàng 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × Bảo mật form > form đăng nhập và đăng ký dùng POST 0ms
+     → Cannot read properties of undefined (reading 'clear')
+   × RegisterForm > báo lỗi khi mật khẩu nhập lại không khớp 1ms
+     → Cannot read properties of undefined (reading 'clear')
+   × RegisterForm > báo lỗi khi mật khẩu quá ngắn 1ms
+     → Cannot read properties of undefined (reading 'clear')
+   × RegisterForm > hiển thị lỗi từ server khi email đã tồn tại 1ms
+     → Cannot read properties of undefined (reading 'clear')
+   × RegisterForm > tạo tài khoản, lưu phiên và chuyển trang 2ms
+     → Cannot read properties of undefined (reading 'clear')
+   × RequireAuth > chờ khi chưa đọc xong phiên từ localStorage 1ms
+     → Cannot read properties of undefined (reading 'clear')
+   × RequireAuth > yêu cầu đăng nhập và nhớ trang cần quay lại 1ms
+     → Cannot read properties of undefined (reading 'clear')
+   × RequireAuth > hiện nội dung khi đã đăng nhập 1ms
+     → Cannot read properties of undefined (reading 'clear')
+ ❯ src/features/orders/__tests__/orders.test.tsx (12 tests | 12 failed) 26ms
+   × OrdersScreen (lịch sử đơn) > hiển thị trạng thái loading rồi danh sách đơn 7ms
+     → Cannot read properties of undefined (reading 'clear')
+   × OrdersScreen (lịch sử đơn) > hiển thị trạng thái empty khi chưa có đơn 1ms
+     → Cannot read properties of undefined (reading 'clear')
+   × OrdersScreen (lịch sử đơn) > hiển thị lỗi và cho phép thử lại 1ms
+     → Cannot read properties of undefined (reading 'clear')
+   × OrdersScreen (lịch sử đơn) > yêu cầu đăng nhập khi chưa có phiên 2ms
+     → Cannot read properties of undefined (reading 'clear')
+   × OrderDetailScreen (xác nhận và trạng thái đơn) > hiển thị mã đơn, trạng thái, tiến trình, món đã đặt và tổng tiền 2ms
+     → Cannot read properties of undefined (reading 'clear')
+   × OrderDetailScreen (xác nhận và trạng thái đơn) > cập nhật trạng thái khi bấm Làm mới 1ms
+     → Cannot read properties of undefined (reading 'clear')
+   × OrderDetailScreen (xác nhận và trạng thái đơn) > đơn chờ thanh toán không có tiến trình 1ms
+     → Cannot read properties of undefined (reading 'clear')
+   × OrderDetailScreen (xác nhận và trạng thái đơn) > đơn trả tiền mặt đang chờ: nhắc ra quầy và ghi phương thức 1ms
+     → Cannot read properties of undefined (reading 'clear')
+   × OrderDetailScreen (xác nhận và trạng thái đơn) > hủy đơn: hỏi lại trước khi gửi, hủy xong cập nhật trạng thái 1ms
+     → Cannot read properties of undefined (reading 'clear')
+   × OrderDetailScreen (xác nhận và trạng thái đơn) > đơn đang pha chế không có nút hủy 1ms
+     → Cannot read properties of undefined (reading 'clear')
+   × OrderDetailScreen (xác nhận và trạng thái đơn) > hiển thị "không tìm thấy" khi đơn không tồn tại 1ms
+     → Cannot read properties of undefined (reading 'clear')
+   × OrderDetailScreen (xác nhận và trạng thái đơn) > hiển thị "không tìm thấy" khi id sai định dạng (API trả 400) 1ms
+     → Cannot read properties of undefined (reading 'clear')
+ ❯ src/features/staff/__tests__/StaffOrdersScreen.test.tsx (6 tests | 6 failed) 19ms
+   × StaffOrdersScreen > khách không vào được màn hình quầy 8ms
+     → Cannot read properties of undefined (reading 'setItem')
+   × StaffOrdersScreen > mặc định chỉ hiện đơn cần xử lý, kèm khách, món và phương thức 1ms
+     → Cannot read properties of undefined (reading 'setItem')
+   × StaffOrdersScreen > bộ lọc Tất cả hiện mọi đơn 1ms
+     → Cannot read properties of undefined (reading 'setItem')
+   × StaffOrdersScreen > chuyển trạng thái đơn theo đúng bước tiếp theo 1ms
+     → Cannot read properties of undefined (reading 'setItem')
+   × StaffOrdersScreen > xác nhận đã thu tiền mặt 1ms
+     → Cannot read properties of undefined (reading 'setItem')
+   × StaffOrdersScreen > nhân viên khác vừa cập nhật: báo lỗi và tải lại danh sách 1ms
+     → Cannot read properties of undefined (reading 'setItem')
+ ❯ src/features/admin/__tests__/admin.test.tsx (18 tests | 18 failed) 69ms
+   × Quản lý món > nhân viên không vào được trang quản lý 20ms
+     → Cannot read properties of undefined (reading 'setItem')
+   × Quản lý món > liệt kê cả món ẩn, tồn kho và món hết hàng 1ms
+     → Cannot read properties of undefined (reading 'setItem')
+   × Quản lý món > thêm món có size: gửi đúng dữ liệu và tồn kho ban đầu 1ms
+     → Cannot read properties of undefined (reading 'setItem')
+   × Quản lý món > kiểm tra dữ liệu trước khi gửi 3ms
+     → Cannot read properties of undefined (reading 'setItem')
+   × Quản lý món > sửa món: giữ id size để API biết là sửa, không gửi stock 1ms
+     → Cannot read properties of undefined (reading 'setItem')
+   × Quản lý món > chỉnh kho bằng số thay đổi và hiện lỗi từ API 1ms
+     → Cannot read properties of undefined (reading 'setItem')
+   × Quản lý topping > thêm và ẩn topping 1ms
+     → Cannot read properties of undefined (reading 'setItem')
+   × compactVND > 0 → 0 1ms
+     → Cannot read properties of undefined (reading 'setItem')
+   × compactVND > 500 → 500 3ms
+     → Cannot read properties of undefined (reading 'setItem')
+   × compactVND > 40000 → 40k 1ms
+     → Cannot read properties of undefined (reading 'setItem')
+   × compactVND > 2500000 → 2,5tr 4ms
+     → Cannot read properties of undefined (reading 'setItem')
+   × compactVND > 750000000 → 750tr 1ms
+     → Cannot read properties of undefined (reading 'setItem')
+   × compactVND > 1000000000 → 1tỷ 2ms
+     → Cannot read properties of undefined (reading 'setItem')
+   × compactVND > 1500000000 → 1,5tỷ 1ms
+     → Cannot read properties of undefined (reading 'setItem')
+   × Doanh thu > hiện chỉ số, biểu đồ, bảng số liệu và món bán chạy 2ms
+     → Cannot read properties of undefined (reading 'setItem')
+   × Doanh thu > rê vào cột hiện tooltip số liệu của ngày đó 1ms
+     → Cannot read properties of undefined (reading 'setItem')
+   × Doanh thu > khoảng Hôm nay không vẽ biểu đồ một cột 2ms
+     → Cannot read properties of undefined (reading 'setItem')
+   × Doanh thu > chưa có đơn: báo rõ, không vẽ biểu đồ rỗng 1ms
+     → Cannot read properties of undefined (reading 'setItem')
+ ❯ src/features/checkout/__tests__/CheckoutScreen.test.tsx (18 tests | 18 failed) 57ms
+   × CheckoutScreen > hiển thị tóm tắt đơn hàng, tổng tiền và 3 phương thức thanh toán 12ms
+     → Cannot read properties of undefined (reading 'clear')
+   × CheckoutScreen > yêu cầu đăng nhập khi chưa có phiên 4ms
+     → Cannot read properties of undefined (reading 'clear')
+   × CheckoutScreen > STAFF không đặt đơn được 2ms
+     → Cannot read properties of undefined (reading 'clear')
+   × CheckoutScreen > MANAGER không đặt đơn được 1ms
+     → Cannot read properties of undefined (reading 'clear')
+   × CheckoutScreen > hiển thị giỏ trống khi chưa có món 2ms
+     → Cannot read properties of undefined (reading 'clear')
+   × CheckoutScreen > ví: tạo đơn, hiện số dư ở cổng mô phỏng, xác nhận rồi mới thanh toán 1ms
+     → Cannot read properties of undefined (reading 'clear')
+   × CheckoutScreen > món trong giỏ không còn bán: bỏ khỏi giỏ, báo khách, không gửi đơn có món đó 2ms
+     → Cannot read properties of undefined (reading 'clear')
+   × CheckoutScreen > ví không đủ tiền: cảnh báo ngay trên cổng mô phỏng 1ms
+     → Cannot read properties of undefined (reading 'clear')
+   × CheckoutScreen > thẻ: không gửi request khi thông tin thẻ không hợp lệ 2ms
+     → Cannot read properties of undefined (reading 'clear')
+   × CheckoutScreen > tiền mặt: không qua cổng mô phỏng, đơn chờ thu tại quầy 3ms
+     → Cannot read properties of undefined (reading 'clear')
+   × CheckoutScreen > thẻ bị từ chối: báo lỗi, giữ giỏ, thử lại tạo đơn mới với khóa mới 1ms
+     → Cannot read properties of undefined (reading 'clear')
+   × CheckoutScreen > lỗi mạng: ở lại cổng mô phỏng, thử lại dùng đúng khóa và không tạo đơn mới 1ms
+     → Cannot read properties of undefined (reading 'clear')
+   × CheckoutScreen > chọn phương thức khác từ cổng mô phỏng: dùng lại đơn đang giữ 1ms
+     → Cannot read properties of undefined (reading 'clear')
+   × CheckoutScreen > bấm đúp chỉ tạo một đơn và gửi một yêu cầu thanh toán 3ms
+     → Cannot read properties of undefined (reading 'clear')
+   × CheckoutScreen > có món hết hàng: báo lỗi, không thanh toán, dẫn về giỏ hàng 2ms
+     → Cannot read properties of undefined (reading 'clear')
+   × CheckoutScreen > thanh toán bị 409 > đơn đã hết hạn: báo lỗi, chưa tự tạo đơn, lần thử sau mới tạo đơn mới 2ms
+     → Cannot read properties of undefined (reading 'clear')
+   × CheckoutScreen > thanh toán bị 409 > đơn thực ra đã được thanh toán: coi như thành công, không tạo đơn mới 1ms
+     → Cannot read properties of undefined (reading 'clear')
+   × CheckoutScreen > thanh toán bị 409 > không đọc được trạng thái đơn: báo lỗi gốc, giữ đơn và giỏ hàng 1ms
+     → Cannot read properties of undefined (reading 'clear')
+ ✓ src/features/menu/__tests__/MenuScreen.test.tsx (10 tests) 2171ms
+   ✓ MenuScreen > tìm món không cần gõ dấu, không thấy thì báo rõ 1207ms
+(node:42504) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:17276) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ src/features/checkout/__tests__/schemas.test.ts (10 tests) 33ms
+ ✓ src/features/menu/__tests__/matchesSearch.test.ts (12 tests) 27ms
+(node:30088) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:33320) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:25344) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:34056) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ✓ src/features/product/__tests__/calculatePrice.test.ts (3 tests) 17ms
+ ✓ src/features/cart/__tests__/calculateTotal.test.ts (7 tests) 21ms
+ ✓ src/lib/__tests__/queryRetry.test.ts (2 tests) 15ms
+ ✓ src/lib/__tests__/format.test.ts (2 tests) 14ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 104 ⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/features/admin/__tests__/admin.test.tsx > Quản lý món > nhân viên không vào được trang quản lý
+ FAIL  src/features/admin/__tests__/admin.test.tsx > Quản lý món > liệt kê cả món ẩn, tồn kho và món hết hàng
+ FAIL  src/features/admin/__tests__/admin.test.tsx > Quản lý món > thêm món có size: gửi đúng dữ liệu và tồn kho ban đầu
+ FAIL  src/features/admin/__tests__/admin.test.tsx > Quản lý món > kiểm tra dữ liệu trước khi gửi
+ FAIL  src/features/admin/__tests__/admin.test.tsx > Quản lý món > sửa món: giữ id size để API biết là sửa, không gửi stock
+ FAIL  src/features/admin/__tests__/admin.test.tsx > Quản lý món > chỉnh kho bằng số thay đổi và hiện lỗi từ API
+ FAIL  src/features/admin/__tests__/admin.test.tsx > Quản lý topping > thêm và ẩn topping
+ FAIL  src/features/admin/__tests__/admin.test.tsx > compactVND > 0 → 0
+ FAIL  src/features/admin/__tests__/admin.test.tsx > compactVND > 500 → 500
+ FAIL  src/features/admin/__tests__/admin.test.tsx > compactVND > 40000 → 40k
+ FAIL  src/features/admin/__tests__/admin.test.tsx > compactVND > 2500000 → 2,5tr
+ FAIL  src/features/admin/__tests__/admin.test.tsx > compactVND > 750000000 → 750tr
+ FAIL  src/features/admin/__tests__/admin.test.tsx > compactVND > 1000000000 → 1tỷ
+ FAIL  src/features/admin/__tests__/admin.test.tsx > compactVND > 1500000000 → 1,5tỷ
+ FAIL  src/features/admin/__tests__/admin.test.tsx > Doanh thu > hiện chỉ số, biểu đồ, bảng số liệu và món bán chạy
+ FAIL  src/features/admin/__tests__/admin.test.tsx > Doanh thu > rê vào cột hiện tooltip số liệu của ngày đó
+ FAIL  src/features/admin/__tests__/admin.test.tsx > Doanh thu > khoảng Hôm nay không vẽ biểu đồ một cột
+ FAIL  src/features/admin/__tests__/admin.test.tsx > Doanh thu > chưa có đơn: báo rõ, không vẽ biểu đồ rỗng
+TypeError: Cannot read properties of undefined (reading 'setItem')
+ ❯ Object.setItem node_modules/zustand/esm/middleware.mjs:305:42
+    303|       return parse(str);
+    304|     },
+    305|     setItem: (name, newValue) => storage.setItem(name, JSON.stringify(…
+       |                                          ^
+    306|     removeItem: (name) => storage.removeItem(name)
+    307|   };
+ ❯ setItem node_modules/zustand/esm/middleware.mjs:365:20
+ ❯ useBoundStore.api.setState node_modules/zustand/esm/middleware.mjs:373:12
+ ❯ src/features/admin/__tests__/admin.test.tsx:34:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/104]⎯
+
+ FAIL  src/features/auth/__tests__/auth.test.tsx > LoginForm > báo lỗi khi bỏ trống các ô
+ FAIL  src/features/auth/__tests__/auth.test.tsx > LoginForm > báo lỗi khi email không hợp lệ
+ FAIL  src/features/auth/__tests__/auth.test.tsx > LoginForm > hiển thị lỗi từ server khi sai mật khẩu
+ FAIL  src/features/auth/__tests__/auth.test.tsx > LoginForm > lưu phiên và chuyển về menu khi đăng nhập đúng
+ FAIL  src/features/auth/__tests__/auth.test.tsx > LoginForm > chuyển hướng sau đăng nhập: next=/checkout -> /checkout
+ FAIL  src/features/auth/__tests__/auth.test.tsx > LoginForm > chuyển hướng sau đăng nhập: next=//evil.com -> /menu
+ FAIL  src/features/auth/__tests__/auth.test.tsx > LoginForm > chuyển hướng sau đăng nhập: next=https://evil.com -> /menu
+ FAIL  src/features/auth/__tests__/auth.test.tsx > Đăng xuất > bấm Đăng xuất thì xóa giỏ và phiên, kể cả trong localStorage
+ FAIL  src/features/auth/__tests__/auth.test.tsx > Đăng xuất > phiên hết hạn (401) thì đăng xuất nhưng giữ giỏ để đăng nhập lại thanh toán tiếp
+ FAIL  src/features/auth/__tests__/auth.test.tsx > Nhân viên và quản lý không đặt đơn > STAFF không thấy Đơn của tôi và giỏ hàng
+ FAIL  src/features/auth/__tests__/auth.test.tsx > Nhân viên và quản lý không đặt đơn > MANAGER không thấy Đơn của tôi và giỏ hàng
+ FAIL  src/features/auth/__tests__/auth.test.tsx > Nhân viên và quản lý không đặt đơn > khách và người chưa đăng nhập vẫn thấy giỏ hàng
+ FAIL  src/features/auth/__tests__/auth.test.tsx > Bảo mật form > form đăng nhập và đăng ký dùng POST
+ FAIL  src/features/auth/__tests__/auth.test.tsx > RegisterForm > báo lỗi khi mật khẩu nhập lại không khớp
+ FAIL  src/features/auth/__tests__/auth.test.tsx > RegisterForm > báo lỗi khi mật khẩu quá ngắn
+ FAIL  src/features/auth/__tests__/auth.test.tsx > RegisterForm > hiển thị lỗi từ server khi email đã tồn tại
+ FAIL  src/features/auth/__tests__/auth.test.tsx > RegisterForm > tạo tài khoản, lưu phiên và chuyển trang
+ FAIL  src/features/auth/__tests__/auth.test.tsx > RequireAuth > chờ khi chưa đọc xong phiên từ localStorage
+ FAIL  src/features/auth/__tests__/auth.test.tsx > RequireAuth > yêu cầu đăng nhập và nhớ trang cần quay lại
+ FAIL  src/features/auth/__tests__/auth.test.tsx > RequireAuth > hiện nội dung khi đã đăng nhập
+TypeError: Cannot read properties of undefined (reading 'clear')
+ ❯ src/features/auth/__tests__/auth.test.tsx:21:16
+     19| 
+     20| beforeEach(() => {
+     21|   localStorage.clear();
+       |                ^
+     22|   nav.replace.mockClear();
+     23|   useAuthStore.setState({ token: null, user: null, hydrated: true });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/104]⎯
+
+ FAIL  src/features/cart/__tests__/CartScreen.test.tsx > CartScreen > hiển thị loading khi chưa đọc xong giỏ từ localStorage
+ FAIL  src/features/cart/__tests__/CartScreen.test.tsx > CartScreen > quản lý không dùng được giỏ hàng
+ FAIL  src/features/cart/__tests__/CartScreen.test.tsx > CartScreen > hiển thị trạng thái giỏ trống kèm đường dẫn về menu
+ FAIL  src/features/cart/__tests__/CartScreen.test.tsx > CartScreen > hiển thị các dòng, tùy chọn và tổng tiền
+ FAIL  src/features/cart/__tests__/CartScreen.test.tsx > CartScreen > cập nhật tổng tiền khi tăng giảm số lượng
+ FAIL  src/features/cart/__tests__/CartScreen.test.tsx > CartScreen > xóa một dòng khỏi giỏ
+ FAIL  src/features/cart/__tests__/CartScreen.test.tsx > CartScreen > về trạng thái trống khi xóa dòng cuối cùng
+TypeError: Cannot read properties of undefined (reading 'clear')
+ ❯ src/features/cart/__tests__/CartScreen.test.tsx:39:16
+     37| 
+     38| beforeEach(() => {
+     39|   localStorage.clear();
+       |                ^
+     40|   useCartStore.setState({ items: [], hydrated: true });
+     41|   useAuthStore.setState({ token: null, user: null });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/104]⎯
+
+ FAIL  src/features/cart/__tests__/cartStore.test.ts > cart store > thêm món mới thành một dòng
+ FAIL  src/features/cart/__tests__/cartStore.test.ts > cart store > gộp dòng khi cùng món, size và topping
+ FAIL  src/features/cart/__tests__/cartStore.test.ts > cart store > tách dòng khi khác size hoặc topping
+ FAIL  src/features/cart/__tests__/cartStore.test.ts > cart store > không vượt quá số lượng tối đa
+ FAIL  src/features/cart/__tests__/cartStore.test.ts > cart store > đổi số lượng và giới hạn trong khoảng 1..MAX
+ FAIL  src/features/cart/__tests__/cartStore.test.ts > cart store > xóa một dòng và xóa toàn bộ giỏ
+ FAIL  src/features/cart/__tests__/cartStore.test.ts > cart store > lưu giỏ vào localStorage và đọc lại được
+TypeError: Cannot read properties of undefined (reading 'clear')
+ ❯ src/features/cart/__tests__/cartStore.test.ts:23:16
+     21| 
+     22| beforeEach(() => {
+     23|   localStorage.clear();
+       |                ^
+     24|   useCartStore.setState({ items: [], hydrated: true });
+     25| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/104]⎯
+
+ FAIL  src/features/cart/__tests__/cartSync.test.tsx > Giỏ hàng tự đối chiếu với API > món không còn (404) bị bỏ khỏi giỏ kèm thông báo
+ FAIL  src/features/cart/__tests__/cartSync.test.tsx > Giỏ hàng tự đối chiếu với API > id sai định dạng từ dữ liệu cũ (400) cũng bị bỏ
+ FAIL  src/features/cart/__tests__/cartSync.test.tsx > Giỏ hàng tự đối chiếu với API > giá đổi thì cập nhật giỏ và báo cho khách
+ FAIL  src/features/cart/__tests__/cartSync.test.tsx > Giỏ hàng tự đối chiếu với API > lỗi máy chủ hoặc mất mạng thì giữ nguyên giỏ
+ FAIL  src/features/cart/__tests__/cartSync.test.tsx > Giỏ hàng tự đối chiếu với API > dữ liệu khớp thì không hiện thông báo
+TypeError: Cannot read properties of undefined (reading 'clear')
+ ❯ src/features/cart/__tests__/cartSync.test.tsx:52:18
+     50| describe('Giỏ hàng tự đối chiếu với API', () => {
+     51|   beforeEach(() => {
+     52|     localStorage.clear();
+       |                  ^
+     53|     useCartStore.setState({ items: [latte], hydrated: true });
+     54|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/104]⎯
+
+ FAIL  src/features/orders/__tests__/orders.test.tsx > OrdersScreen (lịch sử đơn) > hiển thị trạng thái loading rồi danh sách đơn
+ FAIL  src/features/orders/__tests__/orders.test.tsx > OrdersScreen (lịch sử đơn) > hiển thị trạng thái empty khi chưa có đơn
+ FAIL  src/features/orders/__tests__/orders.test.tsx > OrdersScreen (lịch sử đơn) > hiển thị lỗi và cho phép thử lại
+ FAIL  src/features/orders/__tests__/orders.test.tsx > OrdersScreen (lịch sử đơn) > yêu cầu đăng nhập khi chưa có phiên
+ FAIL  src/features/orders/__tests__/orders.test.tsx > OrderDetailScreen (xác nhận và trạng thái đơn) > hiển thị mã đơn, trạng thái, tiến trình, món đã đặt và tổng tiền
+ FAIL  src/features/orders/__tests__/orders.test.tsx > OrderDetailScreen (xác nhận và trạng thái đơn) > cập nhật trạng thái khi bấm Làm mới
+ FAIL  src/features/orders/__tests__/orders.test.tsx > OrderDetailScreen (xác nhận và trạng thái đơn) > đơn chờ thanh toán không có tiến trình
+ FAIL  src/features/orders/__tests__/orders.test.tsx > OrderDetailScreen (xác nhận và trạng thái đơn) > đơn trả tiền mặt đang chờ: nhắc ra quầy và ghi phương thức
+ FAIL  src/features/orders/__tests__/orders.test.tsx > OrderDetailScreen (xác nhận và trạng thái đơn) > hủy đơn: hỏi lại trước khi gửi, hủy xong cập nhật trạng thái
+ FAIL  src/features/orders/__tests__/orders.test.tsx > OrderDetailScreen (xác nhận và trạng thái đơn) > đơn đang pha chế không có nút hủy
+ FAIL  src/features/orders/__tests__/orders.test.tsx > OrderDetailScreen (xác nhận và trạng thái đơn) > hiển thị "không tìm thấy" khi đơn không tồn tại
+ FAIL  src/features/orders/__tests__/orders.test.tsx > OrderDetailScreen (xác nhận và trạng thái đơn) > hiển thị "không tìm thấy" khi id sai định dạng (API trả 400)
+TypeError: Cannot read properties of undefined (reading 'clear')
+ ❯ src/features/orders/__tests__/orders.test.tsx:31:16
+     29| 
+     30| beforeEach(() => {
+     31|   localStorage.clear();
+       |                ^
+     32|   useAuthStore.setState({
+     33|     token: 'mock-token-u-1',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/104]⎯
+
+ FAIL  src/features/checkout/__tests__/CheckoutScreen.test.tsx > CheckoutScreen > hiển thị tóm tắt đơn hàng, tổng tiền và 3 phương thức thanh toán
+ FAIL  src/features/checkout/__tests__/CheckoutScreen.test.tsx > CheckoutScreen > yêu cầu đăng nhập khi chưa có phiên
+ FAIL  src/features/checkout/__tests__/CheckoutScreen.test.tsx > CheckoutScreen > STAFF không đặt đơn được
+ FAIL  src/features/checkout/__tests__/CheckoutScreen.test.tsx > CheckoutScreen > MANAGER không đặt đơn được
+ FAIL  src/features/checkout/__tests__/CheckoutScreen.test.tsx > CheckoutScreen > hiển thị giỏ trống khi chưa có món
+ FAIL  src/features/checkout/__tests__/CheckoutScreen.test.tsx > CheckoutScreen > ví: tạo đơn, hiện số dư ở cổng mô phỏng, xác nhận rồi mới thanh toán
+ FAIL  src/features/checkout/__tests__/CheckoutScreen.test.tsx > CheckoutScreen > món trong giỏ không còn bán: bỏ khỏi giỏ, báo khách, không gửi đơn có món đó
+ FAIL  src/features/checkout/__tests__/CheckoutScreen.test.tsx > CheckoutScreen > ví không đủ tiền: cảnh báo ngay trên cổng mô phỏng
+ FAIL  src/features/checkout/__tests__/CheckoutScreen.test.tsx > CheckoutScreen > thẻ: không gửi request khi thông tin thẻ không hợp lệ
+ FAIL  src/features/checkout/__tests__/CheckoutScreen.test.tsx > CheckoutScreen > tiền mặt: không qua cổng mô phỏng, đơn chờ thu tại quầy
+ FAIL  src/features/checkout/__tests__/CheckoutScreen.test.tsx > CheckoutScreen > thẻ bị từ chối: báo lỗi, giữ giỏ, thử lại tạo đơn mới với khóa mới
+ FAIL  src/features/checkout/__tests__/CheckoutScreen.test.tsx > CheckoutScreen > lỗi mạng: ở lại cổng mô phỏng, thử lại dùng đúng khóa và không tạo đơn mới
+ FAIL  src/features/checkout/__tests__/CheckoutScreen.test.tsx > CheckoutScreen > chọn phương thức khác từ cổng mô phỏng: dùng lại đơn đang giữ
+ FAIL  src/features/checkout/__tests__/CheckoutScreen.test.tsx > CheckoutScreen > bấm đúp chỉ tạo một đơn và gửi một yêu cầu thanh toán
+ FAIL  src/features/checkout/__tests__/CheckoutScreen.test.tsx > CheckoutScreen > có món hết hàng: báo lỗi, không thanh toán, dẫn về giỏ hàng
+TypeError: Cannot read properties of undefined (reading 'clear')
+ ❯ src/features/checkout/__tests__/CheckoutScreen.test.tsx:98:16
+     96| 
+     97| beforeEach(() => {
+     98|   localStorage.clear();
+       |                ^
+     99|   nav.push.mockClear();
+    100|   calls.orders = 0;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/104]⎯
+
+ FAIL  src/features/checkout/__tests__/CheckoutScreen.test.tsx > CheckoutScreen > thanh toán bị 409 > đơn đã hết hạn: báo lỗi, chưa tự tạo đơn, lần thử sau mới tạo đơn mới
+ FAIL  src/features/checkout/__tests__/CheckoutScreen.test.tsx > CheckoutScreen > thanh toán bị 409 > đơn thực ra đã được thanh toán: coi như thành công, không tạo đơn mới
+ FAIL  src/features/checkout/__tests__/CheckoutScreen.test.tsx > CheckoutScreen > thanh toán bị 409 > không đọc được trạng thái đơn: báo lỗi gốc, giữ đơn và giỏ hàng
+TypeError: Cannot read properties of undefined (reading 'clear')
+ ❯ src/features/checkout/__tests__/CheckoutScreen.test.tsx:98:16
+     96| 
+     97| beforeEach(() => {
+     98|   localStorage.clear();
+       |                ^
+     99|   nav.push.mockClear();
+    100|   calls.orders = 0;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/104]⎯
+
+ FAIL  src/features/product/__tests__/ProductDetailScreen.test.tsx > ProductDetailScreen > hiển thị trạng thái loading khi đang tải
+ FAIL  src/features/product/__tests__/ProductDetailScreen.test.tsx > ProductDetailScreen > hiển thị size, topping và chọn sẵn size đầu tiên
+ FAIL  src/features/product/__tests__/ProductDetailScreen.test.tsx > ProductDetailScreen > cập nhật giá khi đổi size, thêm topping và đổi số lượng
+ FAIL  src/features/product/__tests__/ProductDetailScreen.test.tsx > ProductDetailScreen > nhân viên chỉ xem món, không thêm vào giỏ được
+ FAIL  src/features/product/__tests__/ProductDetailScreen.test.tsx > ProductDetailScreen > không cho giảm số lượng dưới 1
+ FAIL  src/features/product/__tests__/ProductDetailScreen.test.tsx > ProductDetailScreen > thêm vào giỏ với đúng lựa chọn và hiện thông báo
+ FAIL  src/features/product/__tests__/ProductDetailScreen.test.tsx > ProductDetailScreen > món không có size (bánh) vẫn thêm được vào giỏ
+ FAIL  src/features/product/__tests__/ProductDetailScreen.test.tsx > ProductDetailScreen > món hết hàng không thêm được vào giỏ
+ FAIL  src/features/product/__tests__/ProductDetailScreen.test.tsx > ProductDetailScreen > hiển thị "không tìm thấy" khi món không tồn tại
+ FAIL  src/features/product/__tests__/ProductDetailScreen.test.tsx > ProductDetailScreen > hiển thị "không tìm thấy" khi id sai định dạng (API trả 400)
+ FAIL  src/features/product/__tests__/ProductDetailScreen.test.tsx > ProductDetailScreen > hiển thị lỗi máy chủ và cho phép thử lại
+TypeError: Cannot read properties of undefined (reading 'clear')
+ ❯ src/features/product/__tests__/ProductDetailScreen.test.tsx:16:16
+     14| 
+     15| beforeEach(() => {
+     16|   localStorage.clear();
+       |                ^
+     17|   useCartStore.setState({ items: [], hydrated: true });
+     18|   useAuthStore.setState({ token: null, user: null });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/104]⎯
+
+ FAIL  src/features/staff/__tests__/StaffOrdersScreen.test.tsx > StaffOrdersScreen > khách không vào được màn hình quầy
+ FAIL  src/features/staff/__tests__/StaffOrdersScreen.test.tsx > StaffOrdersScreen > mặc định chỉ hiện đơn cần xử lý, kèm khách, món và phương thức
+ FAIL  src/features/staff/__tests__/StaffOrdersScreen.test.tsx > StaffOrdersScreen > bộ lọc Tất cả hiện mọi đơn
+ FAIL  src/features/staff/__tests__/StaffOrdersScreen.test.tsx > StaffOrdersScreen > chuyển trạng thái đơn theo đúng bước tiếp theo
+ FAIL  src/features/staff/__tests__/StaffOrdersScreen.test.tsx > StaffOrdersScreen > xác nhận đã thu tiền mặt
+ FAIL  src/features/staff/__tests__/StaffOrdersScreen.test.tsx > StaffOrdersScreen > nhân viên khác vừa cập nhật: báo lỗi và tải lại danh sách
+TypeError: Cannot read properties of undefined (reading 'setItem')
+ ❯ Object.setItem node_modules/zustand/esm/middleware.mjs:305:42
+    303|       return parse(str);
+    304|     },
+    305|     setItem: (name, newValue) => storage.setItem(name, JSON.stringify(…
+       |                                          ^
+    306|     removeItem: (name) => storage.removeItem(name)
+    307|   };
+ ❯ setItem node_modules/zustand/esm/middleware.mjs:365:20
+ ❯ useBoundStore.api.setState node_modules/zustand/esm/middleware.mjs:373:12
+ ❯ src/features/staff/__tests__/StaffOrdersScreen.test.tsx:38:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/104]⎯
+
+ Test Files  9 failed | 8 passed (17)
+      Tests  104 failed | 59 passed (163)
+   Start at  22:59:53
+   Duration  17.61s (transform 4.88s, setup 42.89s, collect 18.38s, tests 2.81s, environment 63.09s, prepare 7.29s)
+

@@ -1,0 +1,4 @@
+NAME                         IMAGE                                                                     COMMAND                  SERVICE   CREATED         STATUS                   PORTS
+brewlite-swe-project-api-1   sha256:17c85d71179db35b6c4f52f0253b6b46980de86f80676601e94aebbdfbd8171c   "docker-entrypoint.s…"   api       5 minutes ago   Up 4 minutes (healthy)   127.0.0.1:3001->3001/tcp
+brewlite-swe-project-db-1    postgres:16-alpine                                                        "docker-entrypoint.s…"   db        5 minutes ago   Up 5 minutes (healthy)   127.0.0.1:5432->5432/tcp
+brewlite-swe-project-web-1   sha256:ccd81c0eeeb817d54cf3387ce7783021e618d403a2a236a18e888bf6230f39c7   "docker-entrypoint.s…"   web       5 minutes ago   Up 4 minutes (healthy)   127.0.0.1:3000->3000/tcp

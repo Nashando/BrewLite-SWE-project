@@ -41,11 +41,17 @@ const confirmCash = (token, id) => call('POST', `/orders/${id}/confirm-cash`, { 
 const cancel = (token, id) => call('POST', `/orders/${id}/cancel`, { token });
 
 /** Giả lập đơn đã giữ hàng quá 15 phút. */
+// "createdAt" là TIMESTAMP không kèm múi giờ và Prisma luôn ghi giờ UTC vào đó.
+// Dùng now() at time zone 'utc' để mốc "20 phút trước" cũng là giờ UTC, không phụ thuộc
+// múi giờ của phiên PostgreSQL (máy dev có thể đặt Asia/Ho_Chi_Minh, còn Compose/Render là UTC).
 async function ageOrder(id) {
   const client = new pg.Client({ connectionString: DATABASE_URL });
   await client.connect();
   try {
-    await client.query(`update "Order" set "createdAt" = now() - interval '20 minutes' where id = $1`, [id]);
+    await client.query(
+      `update "Order" set "createdAt" = (now() at time zone 'utc') - interval '20 minutes' where id = $1`,
+      [id],
+    );
   } finally {
     await client.end();
   }

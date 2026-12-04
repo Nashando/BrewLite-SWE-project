@@ -1,0 +1,50 @@
+
+> brewlite-tests@0.1.0 test:integration
+> node --test --test-concurrency=1 "integration/**/*.test.mjs"
+
+✔ INT-T01: đăng ký rồi đăng nhập nhận JWT, ví khởi tạo 200.000đ (635.6591ms)
+✔ INT-T01: đăng ký sai dữ liệu hoặc trùng email bị từ chối (188.914ms)
+✔ INT-T01: sai mật khẩu và token không hợp lệ đều 401 (400.9212ms)
+✔ INT-T04: tiền mặt: đơn chờ thu, nhân viên xác nhận thì đơn PAID (1630.1375ms)
+✔ INT-T04: đang chờ tiền mặt thì không trả thêm bằng ví, thẻ (245.2112ms)
+✔ INT-T04: xác nhận tiền mặt: nhiều nhân viên cùng lúc chỉ một lần được, đơn không chọn tiền mặt bị từ chối (536.0126ms)
+✔ INT-T04: đơn quá 15 phút chưa thanh toán tự huỷ, trả kho, không xác nhận được nữa (457.721ms)
+✔ INT-T04: huỷ đơn đã trả bằng ví: hoàn số dư, trả kho, chỉ hoàn một lần (163.0447ms)
+✔ INT-T04: huỷ đơn đã trả bằng thẻ: giao dịch REFUNDED, số dư ví không đổi (130.8103ms)
+✔ INT-T04: không huỷ được đơn của người khác và đơn đã bắt đầu pha chế (194.3151ms)
+✔ INT-T02: tạo đơn cần đăng nhập (89.4381ms)
+✔ INT-T02: tạo đơn trong transaction: tính giá ở server, trừ kho, trạng thái chờ thanh toán (103.5758ms)
+✔ INT-T02: dữ liệu sai bị từ chối và không trừ kho (104.8089ms)
+✔ INT-T02: id sai định dạng từ giỏ cũ: báo tiếng Việt, không lộ lỗi kỹ thuật (73.7963ms)
+✔ INT-T02: hết hàng trả 400 OUT_OF_STOCK, rollback cả các món khác trong đơn (99.2317ms)
+✔ INT-T02: nhiều người đặt cùng lúc không làm âm kho (774.8824ms)
+✔ INT-T02: đơn đồng thời có thứ tự món ngược nhau không bị deadlock (591.7925ms)
+✔ INT-T03: trả bằng ví thành công: trừ số dư, đơn PAID (192.2975ms)
+✔ INT-T03: ví không đủ tiền: 402, huỷ đơn, trả kho, không trừ số dư (118.9089ms)
+✔ INT-T03: trả bằng thẻ thành công, không đụng tới ví (100.5299ms)
+✔ INT-T03: thẻ bị từ chối: 402, huỷ đơn, trả kho; thử lại bằng đơn mới thì thành công (182.8105ms)
+✔ INT-T03: dữ liệu thanh toán sai bị từ chối, đơn vẫn chờ (244.6269ms)
+✔ INT-T03: không trả được đơn của người khác (368.0864ms)
+✔ INT-T03: gửi lại cùng Idempotency-Key trả kết quả cũ, không trừ tiền lần 2 (198.3987ms)
+✔ INT-T03: gửi lại key của lần thất bại vẫn trả 402 (192.7781ms)
+✔ INT-T03: cùng key cho đơn khác bị từ chối (211.7776ms)
+✔ INT-T03: 8 request song song cùng key: mọi request nhận kết quả cũ, trừ tiền một lần (241.8834ms)
+✔ INT-T03: 8 request song song khác key: chỉ một lần thành công (228.2756ms)
+✔ INT-T03: 8 request thất bại song song cùng key: chỉ trả kho một lần (273.4892ms)
+✔ INT-T03: ví chỉ đủ một đơn: hai đơn trả song song không làm âm số dư (220.5487ms)
+✔ INT-T05: nhân viên chuyển trạng thái đơn đúng thứ tự, khách không đổi được (620.4491ms)
+✔ INT-T05: chỉ khách hàng mới đặt được đơn và thanh toán (252.7895ms)
+✔ INT-T05: khách chỉ thấy đơn của mình; nhân viên thấy tất cả, kèm tên khách (387.06ms)
+✔ INT-T05: trang quản lý chỉ dành cho quản lý (247.0683ms)
+✔ INT-T05: quản lý thêm, sửa, ẩn món; món cập nhật trên menu khách (84.3879ms)
+✔ INT-T05: chỉnh kho không làm âm và an toàn khi đồng thời (133.2ms)
+✔ INT-T05: topping ẩn không còn chọn được khi đặt đơn (122.7774ms)
+✔ INT-T05: doanh thu chỉ tính đơn đã trả, không tính đơn chờ và đơn huỷ (142.1552ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12502.7092

@@ -1,0 +1,129 @@
+{
+  "measuredAt": "2026-11-29T16:07:16.080Z",
+  "base": "http://localhost:3000",
+  "browser": "156.0.8078.4",
+  "mode": "production",
+  "network": "unthrottled; no CPU throttling",
+  "samples": [
+    {
+      "run": 1,
+      "lcpMs": 152,
+      "viewport": "375x812",
+      "cache": "new browser context"
+    },
+    {
+      "run": 2,
+      "lcpMs": 164,
+      "viewport": "375x812",
+      "cache": "new browser context"
+    },
+    {
+      "run": 3,
+      "lcpMs": 180,
+      "viewport": "375x812",
+      "cache": "new browser context"
+    }
+  ],
+  "layouts": [
+    {
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "route": "/menu",
+      "widths": {
+        "document": 360,
+        "viewport": 375
+      },
+      "noHorizontalOverflow": true
+    },
+    {
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "route": "/products/b769d9a4-e1aa-42ba-99d0-b677aca680a8",
+      "widths": {
+        "document": 397,
+        "viewport": 375
+      },
+      "noHorizontalOverflow": false
+    },
+    {
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "route": "/cart",
+      "widths": {
+        "document": 360,
+        "viewport": 375
+      },
+      "noHorizontalOverflow": true
+    },
+    {
+      "viewport": {
+        "width": 375,
+        "height": 812
+      },
+      "route": "/checkout",
+      "widths": {
+        "document": 360,
+        "viewport": 375
+      },
+      "noHorizontalOverflow": true
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "route": "/menu",
+      "widths": {
+        "document": 1425,
+        "viewport": 1440
+      },
+      "noHorizontalOverflow": true
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "route": "/products/b769d9a4-e1aa-42ba-99d0-b677aca680a8",
+      "widths": {
+        "document": 1425,
+        "viewport": 1440
+      },
+      "noHorizontalOverflow": true
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "route": "/cart",
+      "widths": {
+        "document": 1425,
+        "viewport": 1440
+      },
+      "noHorizontalOverflow": true
+    },
+    {
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "route": "/checkout",
+      "widths": {
+        "document": 1425,
+        "viewport": 1440
+      },
+      "noHorizontalOverflow": true
+    }
+  ],
+  "medianLcpMs": 164,
+  "performancePassed": true,
+  "manifestValid": true,
+  "layoutPassed": false
+}
